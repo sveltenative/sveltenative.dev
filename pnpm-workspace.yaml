@@ -1,5 +1,8 @@
 engineStrict: true
 
+overrides:
+  katex: ^0.18.2
+
 allowBuilds:
   esbuild: true
   workerd: true

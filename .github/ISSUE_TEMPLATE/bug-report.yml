@@ -1,0 +1,21 @@
+name: Website bug
+description: Something on sveltenative.dev looks or works wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting this. For a problem with Svelte Native itself, open an issue in sveltenative/swiftui instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw and what you expected. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device
+      description: For example, Safari on an iPhone 16, or Chrome 140 on macOS.
+    validations:
+      required: true

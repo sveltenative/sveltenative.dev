@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with the site. Bugs and ideas for Svelte Native itself belong in [sveltenative/swiftui](https://github.com/sveltenative/swiftui/issues).
+Thanks for helping with the site. Bugs and ideas for Svelte Native itself belong in [sveltenative/sveltenative](https://github.com/sveltenative/sveltenative/issues).
 
 Setup and scripts are in the [README](README.md).
 

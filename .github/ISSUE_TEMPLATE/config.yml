@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Svelte Native bugs and ideas
-    url: https://github.com/sveltenative/swiftui/issues
-    about: For the library itself, use the sveltenative/swiftui repository.
+    url: https://github.com/sveltenative/sveltenative/issues
+    about: For the library itself, use the sveltenative/sveltenative repository.
   - name: Report a security vulnerability
     url: https://github.com/sveltenative/sveltenative.dev/security/advisories/new
     about: Report it privately, not in a public issue.

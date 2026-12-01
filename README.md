@@ -4,12 +4,12 @@
 
 <h1>sveltenative.dev</h1>
 
-<p>The website for <a href="https://github.com/sveltenative/swiftui">Svelte Native</a>.</p>
+<p>The website for <a href="https://github.com/sveltenative/sveltenative">Svelte Native</a>.</p>
 
 <p>
 <a href="https://sveltenative.dev"><strong>sveltenative.dev</strong></a>
 ·
-<a href="https://github.com/sveltenative/swiftui">Library</a>
+<a href="https://github.com/sveltenative/sveltenative">Library</a>
 ·
 <a href="CONTRIBUTING.md">Contributing</a>
 </p>

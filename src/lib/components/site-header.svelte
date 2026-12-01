@@ -33,7 +33,7 @@
       </svg>
     </a>
     <a
-      href="https://github.com/sveltenative/swiftui"
+      href="https://github.com/sveltenative/sveltenative"
       aria-label="Svelte Native on GitHub"
       class="grid place-items-center rounded-md text-fg-3 transition-colors block-11 inline-11 hover:text-fg-1"
     >

@@ -74,7 +74,7 @@
       ></pre>
   </div>
   <a
-    href="https://github.com/sveltenative/swiftui"
+    href="https://github.com/sveltenative/sveltenative"
     class="relative ms-auto mbs-[-12%] block rotate-[0.8deg] drop-shadow-[0_18px_30px_rgb(0_0_0/0.5)] transition-[scale] duration-250 inline-[78%] hover:scale-104 motion-reduce:transition-none max-sm:mbs-[-6%] max-sm:inline-full"
   >
     <img

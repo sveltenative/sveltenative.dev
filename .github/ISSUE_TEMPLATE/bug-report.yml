@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Thanks for reporting this. For a problem with Svelte Native itself, open an issue in sveltenative/swiftui instead.
+      value: Thanks for reporting this. For a problem with Svelte Native itself, open an issue in sveltenative/sveltenative instead.
   - type: textarea
     id: what
     attributes:

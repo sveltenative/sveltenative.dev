@@ -84,7 +84,7 @@
         Native development for the rest of us
       </h1>
       <a
-        href="https://github.com/sveltenative/swiftui"
+        href="https://github.com/sveltenative/sveltenative"
         class="group inline-flex items-center gap-2 font-sans text-xl text-orange uppercase no-underline hover:underline hover:underline-offset-4"
         >Follow on GitHub<svg
           viewBox="0 0 24 24"
@@ -195,7 +195,7 @@
     >
     <p class="mbs-3 text-balance">
       Svelte Native is <a
-        href="https://github.com/sveltenative/swiftui/blob/main/LICENSE"
+        href="https://github.com/sveltenative/sveltenative/blob/main/LICENSE"
         class="text-orange underline decoration-orange/40 underline-offset-3 hover:decoration-current"
         >free and open source software</a
       >, released under the MIT license. It's an independent project and isn't

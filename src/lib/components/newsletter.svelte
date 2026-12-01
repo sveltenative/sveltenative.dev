@@ -45,7 +45,7 @@
         spellcheck="false"
         placeholder="you@example.com"
         aria-describedby="{id}-status"
-        class="flex-1 rounded-md border border-[hsl(220_8%_26%)] bg-bg-2 px-4 font-sans text-[17px] text-fg-1 transition-colors block-12 min-inline-0 placeholder:text-fg-4 hover:border-[hsl(220_8%_34%)] focus-visible:border-orange focus-visible:outline-none"
+        class="appearance-none rounded-md border border-[hsl(220_8%_26%)] bg-bg-2 px-4 font-sans text-[17px] text-fg-1 transition-colors block-12 min-inline-0 placeholder:text-fg-4 hover:border-[hsl(220_8%_34%)] focus-visible:border-orange focus-visible:outline-none sm:flex-1"
       />
       <button
         type="submit"

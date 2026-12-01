@@ -2,7 +2,6 @@ import type { KnipConfig } from "knip";
 
 const config: KnipConfig = {
   entry: ["src/lib/**/*.{svelte,ts}", "src/app.css", "cloudflare.config.ts"],
-  ignoreBinaries: ["cf"],
   compilers: {
     css: (text: string) =>
       text

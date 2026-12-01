@@ -1,4 +1,6 @@
-export default {
+import { defineConfig } from "cf/config";
+
+export default defineConfig({
   worker: {
     name: "sveltenative-dev",
     compatibilityDate: "2026-11-20",
@@ -8,4 +10,4 @@ export default {
       notFoundHandling: "404-page",
     },
   },
-};
+});

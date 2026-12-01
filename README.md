@@ -41,12 +41,12 @@ pnpm dev
 
 ## Layout
 
-| Path                 | Contents                                                                         |
-| -------------------- | -------------------------------------------------------------------------------- |
-| `src/routes`         | The page, the layout, and the error page                                         |
-| `src/lib/components` | The header, the code showcase, the newsletter form, and the canvas for the scene |
-| `src/lib/scene`      | The factory, the belt, the parts, the phone, and the iOS screen it draws         |
-| `static`             | Favicons, the social card, and `robots.txt`                                      |
+| Path                 | Contents                                                                                        |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `src/routes`         | The page, the layout, and the error page                                                        |
+| `src/lib/components` | The header, the showcase for the example app, the newsletter form, and the canvas for the scene |
+| `src/lib/scene`      | The factory, the belt, the parts, the phone, and the iOS screen it draws                        |
+| `static`             | Favicons, the social card, and `robots.txt`                                                     |
 
 ## Deploy
 

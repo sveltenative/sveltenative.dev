@@ -124,8 +124,10 @@ export async function mountFactory(canvas: HTMLCanvasElement) {
   const sOut = belt.sAtX(MACHINE.right + 0.9);
   const sEnd = belt.total;
   const parts = createParts();
-  const loop = Math.ceil(sEnd / SPACING + 1) * SPACING;
-  const count = Math.round(loop / SPACING);
+  const steps = phone.screen.steps;
+  const cycle = (steps * SPACING) / SPEED;
+  const count = Math.ceil((sEnd / SPACING + 1) / steps) * steps;
+  const loop = count * SPACING;
   const items: Array<{
     raw: THREE.Mesh;
     box: THREE.Mesh;
@@ -134,7 +136,7 @@ export async function mountFactory(canvas: HTMLCanvasElement) {
     yaw: number;
   }> = [];
   for (let i = 0; i < count; i++) {
-    const geometry = parts.raw[i % parts.raw.length] ?? parts.raw[0];
+    const geometry = parts.raw[(i % steps) % parts.raw.length] ?? parts.raw[0];
     if (geometry == null) continue;
     const raw = new THREE.Mesh(geometry, parts.materials);
     const box = new THREE.Mesh(parts.box, parts.boxMaterials);
@@ -146,7 +148,7 @@ export async function mountFactory(canvas: HTMLCanvasElement) {
       box,
       prev: -1,
       offset: i * SPACING,
-      yaw: (((i * 7919) % 100) / 100 - 0.5) * 0.8,
+      yaw: ((((i % steps) * 7919) % 100) / 100 - 0.5) * 0.8,
     });
   }
 
@@ -278,7 +280,7 @@ export async function mountFactory(canvas: HTMLCanvasElement) {
   function animate(dt: number) {
     clock += dt;
     place(clock);
-    machine.update(clock, dt);
+    machine.update((clock / cycle) * Math.PI * 2, dt);
     phone.update(clock, dt);
     belt.texture.offset.x = -((clock * SPEED) / BELT.tile) % 1;
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 2.5);
@@ -313,7 +315,7 @@ export async function mountFactory(canvas: HTMLCanvasElement) {
     for (const item of items) item.prev = -1;
     place(clock);
     phone.complete(clock);
-    machine.update(clock, 0);
+    machine.update((clock / cycle) * Math.PI * 2, 0);
     render();
   }
 

@@ -465,17 +465,17 @@ export function createMachine() {
   group.add(glow, exit);
 
   let pulse = 0;
-  function update(time: number, dt: number) {
+  function update(phase: number, dt: number) {
     pulse = Math.max(0, pulse - dt * 1.3);
     const stamp = Math.sin(Math.min(1, (1 - pulse) * 1.7) * Math.PI) * pulse;
     press.position.y = FLOOR - stamp * 0.2;
-    const flicker = 0.92 + 0.08 * Math.sin(time * 13) * Math.sin(time * 7.3);
+    const flicker = 0.92 + 0.08 * Math.sin(phase * 68) * Math.sin(phase * 38);
     glow.intensity = (26 + pulse * 50) * flicker;
     exit.intensity = 10 + pulse * 18;
     tunnelMaterial.color.setScalar((0.85 + pulse * 0.45) * flicker);
     labelMaterial.emissiveIntensity =
-      0.5 + pulse * 2.2 + 0.2 * Math.sin(time * 2.2);
-    const blink = 0.5 + 0.5 * Math.sin(time * 3.4);
+      0.5 + pulse * 2.2 + 0.2 * Math.sin(phase * 11);
+    const blink = 0.5 + 0.5 * Math.sin(phase * 18);
     for (const [i, tip] of tips.entries())
       tip.emissiveIntensity =
         0.6 + (i === 0 ? blink : 1 - blink) * 2.4 + pulse * 2;

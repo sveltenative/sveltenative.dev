@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { canvasTexture } from "#lib/scene/shapes.js";
 
-export const BELT = { width: 1.9, top: 0.7, bottom: 0.04, tile: 3.2 };
+export const BELT = { width: 1.9, top: 0.7, bottom: 0.04, tile: 3.28 };
 
 const up = new THREE.Vector3(0, 1, 0);
 

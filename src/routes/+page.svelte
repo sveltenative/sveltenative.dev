@@ -6,29 +6,29 @@
 
   const TITLE = "Svelte Native • Native development for the rest of us";
   const DESCRIPTION =
-    "Svelte Native lets you build iOS apps with Svelte 5 and renders them as real SwiftUI views. It's coming soon. Follow along on GitHub.";
+    "Svelte Native is a native app platform built on the Svelte compiler, starting with iOS and iPadOS. It's coming soon, and you can follow its progress on GitHub.";
   const IMAGE = "https://sveltenative.dev/og-image.png";
   const IMAGE_ALT =
     "The Svelte Native logo, two interlocked orange links, beside the words Svelte Native and Native development for the rest of us";
 
-  const VIEWS = [
-    "NavigationStack",
-    "List",
-    "Form",
-    "TextField",
-    "Toggle",
-    "Picker",
-    "Slider",
-    "Stepper",
-    "DatePicker",
-    "ProgressView",
-    "TabView",
-    "Button",
-    ".searchable",
-    ".sheet",
-    ".alert",
-    ".toolbar",
-    ".swipeActions",
+  const FEATURES = [
+    "Navigation",
+    "Lists",
+    "Forms",
+    "Tabs",
+    "Sheets",
+    "Alerts",
+    "Search",
+    "Gestures",
+    "Animations",
+    "Haptics",
+    "Dark mode",
+    "Accessibility",
+    "Localization",
+    "Notifications",
+    "Hot reload",
+    "TypeScript",
+    "Tailwind CSS",
   ];
 </script>
 
@@ -96,7 +96,7 @@
       <p
         class="mbs-3.5 font-sans text-[15px] leading-normal text-pretty text-fg-3 max-inline-[20em] lg:max-inline-[30em]"
       >
-        Coming soon for iOS. <a
+        Coming first to iOS and iPadOS, with Android to follow. <a
           href="#updates"
           class="text-fg-2 underline decoration-fg-4 underline-offset-3 hover:decoration-current"
           >Sign up at the bottom of the page</a
@@ -127,19 +127,18 @@
     </p>
     <div class="text-xl/normal text-pretty md:text-[22px]">
       <p class="mbe-[0.75em]">
-        Svelte Native lets you build iOS apps with Svelte 5. Your components run
-        in JavaScriptCore and render real SwiftUI views, with no web view in
-        between.
+        Svelte Native is a platform for building native apps with Svelte, where
+        you write components the way you already do and the Svelte compiler
+        turns them into apps built from each platform's own interface, with no
+        web view in between.
       </p>
       <p class="mbe-[0.75em]">
-        Because every element on the screen is SwiftUI, your app behaves the way
-        iOS users expect, and it respects their accessibility and display
-        settings.
+        Your app looks and behaves the way people on that device expect, and it
+        respects their accessibility and display settings. It starts with iOS
+        and iPadOS, with Android and other platforms to follow from the same
+        code.
       </p>
-      <p>
-        It's still early. Svelte Native is built on Svelte's experimental custom
-        renderer API, and its own API may change between 0.x releases.
-      </p>
+      <p>It's still early, and a lot will change before 1.0.</p>
     </div>
     <Showcase />
   </section>
@@ -150,7 +149,7 @@
     <h2
       class="relative z-1 px-4 text-center font-display text-[clamp(36px,calc(1.4rem+2vw),52px)] leading-[1.2] font-normal text-balance text-fg-1 max-inline-[9.5em] text-shadow-[0_2px_16px_rgb(0_0_0/0.35)] lg:col-start-1 lg:row-start-1 lg:bg-[radial-gradient(closest-side,var(--color-bg-1)_72%,transparent)] lg:px-[1.2em]"
     >
-      Real SwiftUI, written in Svelte
+      Native apps, written in Svelte
     </h2>
     <div
       aria-hidden="true"
@@ -160,11 +159,11 @@
         class="m-0 flex animate-marquee list-none p-0 inline-max motion-reduce:animate-none"
       >
         {#each [0, 1] as copy (copy)}
-          {#each VIEWS as view (view)}
+          {#each FEATURES as feature (feature)}
             <li
               class="px-4.5 font-sans text-[21px] leading-none font-medium tracking-[-0.01em] whitespace-nowrap text-[hsl(220_5%_42%)] lg:px-7 lg:text-[26px]"
             >
-              {view}
+              {feature}
             </li>
           {/each}
         {/each}

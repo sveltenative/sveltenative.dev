@@ -5,7 +5,6 @@ const H = 852;
 
 const SANS =
   '-apple-system, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif';
-const MONO = '"SF Mono", ui-monospace, Menlo, "Fira Mono", monospace';
 
 const C = {
   bg: "#000000",
@@ -25,8 +24,8 @@ const C = {
 };
 
 const TODOS = [
-  "Read the custom renderer docs",
-  "Render Svelte with SwiftUI",
+  "Read the docs",
+  "Write the app in Svelte",
   "Add swipe actions",
   "Try the Playground tab",
   "Design an app icon",
@@ -400,8 +399,8 @@ export function createPhoneScreen(scale: number) {
           const ry = top + i * 52;
           if (i < rows.length - 1)
             rect(ctx, 38, ry + 51.5, W - 56, 0.6, 0, C.separator);
-          font(ctx, 400, 15, MONO);
-          text(ctx, row, 38, ry + 26, C.blue);
+          font(ctx, 400, 17);
+          text(ctx, row, 38, ry + 26, C.label);
           chevron(ctx, W - 36 - 16, ry + 26, C.tertiary);
         }
       },
@@ -490,22 +489,16 @@ export function createPhoneScreen(scale: number) {
         "center",
       );
       font(ctx, 400, 12);
-      const line = "Rendered by Svelte as native SwiftUI.";
-      const full = ctx.measureText(line).width;
-      const start = W / 2 - full / 2;
-      const before = ctx.measureText("Rendered by ").width;
-      const word = ctx.measureText("Svelte").width;
-      text(ctx, "Rendered by ", start, y + 220, C.secondary);
+      const [before, word, after] = ["Native UI, written in ", "Svelte", "."];
+      const start =
+        W / 2 - ctx.measureText(`${before}${word}${after}`).width / 2;
+      const left = ctx.measureText(before).width;
+      text(ctx, before, start, y + 220, C.secondary);
       font(ctx, 600, 12);
-      text(ctx, "Svelte", start + before, y + 220, C.orange);
+      text(ctx, word, start + left, y + 220, C.orange);
+      const right = ctx.measureText(word).width;
       font(ctx, 400, 12);
-      text(
-        ctx,
-        " as native SwiftUI.",
-        start + before + word,
-        y + 220,
-        C.secondary,
-      );
+      text(ctx, after, start + left + right, y + 220, C.secondary);
       font(ctx, 400, 16);
       text(ctx, "Celebrate", W / 2, y + 256, C.blue, "center");
       rect(ctx, W / 2 - 32, y + 280, 64, 36, 18, C.blue);
@@ -539,15 +532,15 @@ export function createPhoneScreen(scale: number) {
       },
       pieces: [
         largeTitle("Catalog"),
-        section("Navigation", ["navstack", "screen", "navsplitview"], 160),
+        section("Navigation", ["Stacks", "Split views", "Sheets"], 160),
       ],
     },
-    { pieces: [section("", ["tabview", "tab", "tabsection"], 330)] },
+    { pieces: [section("", ["Tabs", "Sidebars", "Menus"], 330)] },
     {
       pieces: [
         section(
           "Toolbars and search",
-          ["toolbar", "toolbarspacer", "searchable"],
+          ["Toolbars", "Search", "Swipe actions"],
           500,
         ),
       ],
@@ -718,5 +711,12 @@ export function createPhoneScreen(scale: number) {
     texture.needsUpdate = true;
   }
 
-  return { texture, deliver, complete, update, aspect: W / H };
+  return {
+    texture,
+    deliver,
+    complete,
+    update,
+    aspect: W / H,
+    steps: steps.length,
+  };
 }

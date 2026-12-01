@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource/dm-serif-display/400.css";
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/500.css";
+@import "@fontsource/fira-sans/400.css";
+@import "@fontsource/fira-sans/500.css";
+@import "@fontsource/fira-mono/400.css";
+
+/* Tailwind gates hover: behind (hover: hover), which iPadOS always reports as none. The data-pointer attribute is set from live pointerType in app.html. */
+@custom-variant hover (&:not(:where(html[data-pointer="coarse"] *)):hover);
+
+/* Breakpoints query the body in rem, so the layout follows the reader's text size, including the iOS scale set in app.html. */
+@custom-variant sm (@container (width >= 40rem));
+@custom-variant md (@container (width >= 48rem));
+@custom-variant lg (@container (width >= 64rem));
+@custom-variant xl (@container (width >= 80rem));
+@custom-variant max-sm (@container (width < 40rem));
+@custom-variant max-md (@container (width < 48rem));
+@custom-variant max-lg (@container (width < 64rem));
+
+@theme {
+  --color-bg-0: hsl(220 8% 10%);
+  --color-bg-1: hsl(220 10% 12%);
+  --color-bg-2: hsl(220 12% 14%);
+  --color-bg-3: hsl(220 14% 16%);
+  --color-nav: #23272f;
+  --color-fg-1: hsl(220 2% 90%);
+  --color-fg-2: hsl(220 3% 80%);
+  --color-fg-3: hsl(220 5% 65%);
+  --color-fg-4: hsl(220 5% 50%);
+  --color-orange: #ff3e00;
+  --color-ink: #f5f5f7;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-sans: "Fira Sans", -apple-system, system-ui, sans-serif;
+  --font-mono: "Fira Mono", ui-monospace, monospace;
+  --animate-marquee: marquee 80s linear infinite;
+
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+}
+
+@utility hero-backdrop {
+  background:
+    linear-gradient(to bottom, transparent, var(--color-bg-1)),
+    radial-gradient(64.14% 72.25% at 47.58% 31.75%, #71787f85 0%, #fff0 100%),
+    linear-gradient(
+      92.4deg,
+      #26292c 14.67%,
+      #0000007a 54.37%,
+      #1a22289e 92.49%
+    ),
+    linear-gradient(0deg, #203746, #e3e6e8);
+}
+
+@utility shahmaran {
+  mask: url("/shahmaran.svg") center / contain no-repeat;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg-1);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-bg-1);
+    color: var(--color-fg-2);
+    font-family: var(--font-serif);
+    overflow-x: clip;
+    container-type: inline-size;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+}

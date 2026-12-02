@@ -2,8 +2,29 @@
 <html lang="en-US">
   <head>
     <meta charset="utf-8" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#23272f" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        const query = matchMedia("(prefers-color-scheme: dark)");
+        const apply = () => {
+          let stored = null;
+          try {
+            stored = localStorage.getItem("sveltenative:scheme");
+          } catch {}
+          document.documentElement.dataset.scheme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : query.matches
+                ? "dark"
+                : "light";
+        };
+        apply();
+        if (/Mac|iPhone|iPad/.test(navigator.platform))
+          document.documentElement.dataset.platform = "apple";
+        query.addEventListener("change", apply);
+        addEventListener("storage", apply);
+      })();
+    </script>
     <link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="32x32" />
     <link
       rel="icon"

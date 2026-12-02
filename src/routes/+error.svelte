@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
+  import { searchState } from "#lib/search.svelte.js";
 </script>
 
 <svelte:head>
@@ -8,17 +9,34 @@
 </svelte:head>
 
 <main
-  class="grid place-content-center justify-items-center gap-4 px-4 text-center min-block-dvh"
+  id="main"
+  class="grid place-content-center justify-items-center gap-4 px-4 text-center min-block-[calc(100dvh-var(--spacing-nav))]"
 >
   <h1 class="font-display text-8xl leading-none text-fg-1">{page.status}</h1>
-  <p class="text-[22px]">
+  <p class="text-[22px] text-balance">
     {page.status === 404
       ? "There's nothing at this address."
       : "Something went wrong on our end."}
   </p>
-  <a
-    href={resolve("/")}
-    class="font-sans text-xl text-orange uppercase no-underline hover:underline"
-    >Go to the home page</a
+  <p
+    class="mbs-2 flex flex-wrap justify-center gap-x-6 gap-y-2 font-sans text-lg"
   >
+    <a
+      href={resolve("docs")}
+      class="text-accent no-underline hover:underline hover:underline-offset-4"
+      >Browse the docs</a
+    >
+    <button
+      type="button"
+      class="text-accent hover:underline hover:underline-offset-4"
+      onclick={() => {
+        searchState.isOpen = true;
+      }}>Search the docs</button
+    >
+    <a
+      href={resolve("")}
+      class="text-fg-2 no-underline hover:underline hover:underline-offset-4"
+      >Go to the home page</a
+    >
+  </p>
 </main>

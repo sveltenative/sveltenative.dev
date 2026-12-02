@@ -1,8 +1,8 @@
 <script lang="ts">
   import { afterNavigate, goto } from "$app/navigation";
-  import { resolve } from "$app/paths";
   import { untrack } from "svelte";
   import type { RecentSearch, SearchResult } from "#lib/search.svelte.js";
+  import { docsHref } from "#lib/paths.js";
   import {
     loadIndex,
     readRecent,
@@ -159,7 +159,7 @@
           if (item == null) return;
           event.preventDefault();
           choose(item);
-          void goto(resolve(item.href));
+          void goto(docsHref(item.href));
         }
       }}
     />
@@ -196,7 +196,7 @@
           {const isActive = $derived(index === active)}
           <a
             id="{id}-option-{index}"
-            href={resolve(item.href)}
+            href={docsHref(item.href)}
             role="option"
             aria-selected={isActive}
             class={[

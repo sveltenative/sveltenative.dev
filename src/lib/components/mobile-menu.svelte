@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { Path } from "$app/types";
   import { afterNavigate } from "$app/navigation";
   import { resolve } from "$app/paths";
   import type { NavGroup } from "#lib/docs.js";
@@ -9,7 +8,7 @@
     links,
     navigation,
   }: {
-    links: ReadonlyArray<{ path: Path; label: string }>;
+    links: ReadonlyArray<{ path: "docs" | "docs/reference"; label: string }>;
     navigation: Array<NavGroup> | undefined;
   } = $props();
 

@@ -1,6 +1,13 @@
 declare module "virtual:docs-source" {
-  import type { DocsSource } from "#lib/build/source.js";
+  import type { DocsPath, NavGroup } from "#lib/docs.js";
 
-  const source: DocsSource;
-  export default source;
+  const docs: {
+    ref: string;
+    commit: string;
+    tree: string;
+    navigation: Array<NavGroup>;
+    descriptions: Record<DocsPath, string>;
+    sources: Array<string>;
+  };
+  export default docs;
 }

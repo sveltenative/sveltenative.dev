@@ -55,15 +55,15 @@ Two environment variables, which you can also put in `.env`, change where the do
 
 With `DOCS_SOURCE` set, `pnpm dev` reloads the page when you save a docs file, so you can check a docs change on the site before you open a pull request for it.
 
-The build turns each Markdown file into a page and splits `docs/reference.md` into one page per element. It rewrites links between docs files to site paths, and links to other files in the library to GitHub. A link to a missing file or heading fails the build, and so does a link from a page to an anchor that isn't on it, because SvelteKit checks every link as it prerenders. `pnpm check:links` checks the links to other sites. The build also writes `search.json` for the search dialog, `llms.txt` and `llms-full.txt` for AI tools, and `version.json` with the commit it built from.
+The build turns each Markdown file into a page and splits `docs/reference.md` into one page per element. When Vite starts, it writes each page to `src/routes/docs/(content)` as a `+page.md`, and [mdsvex](https://mdsvex.pngwn.at) compiles it into a Svelte component, with callouts, highlighted code, heading anchors, the outline, and diagrams all drawn at build time. The build rewrites links between docs files to site paths, and it rewrites links to other files in the library to GitHub. A link to a missing file or heading fails the build, and so does a link from a page to an anchor that isn't on it, because SvelteKit checks every link as it prerenders; links to other sites are checked by `pnpm check:links`. The build also writes `search.json` for the search dialog, `llms.txt` and `llms-full.txt` for AI tools, and `version.json` with the commit it built from.
 
 ## Layout
 
 | Path                 | Contents                                                                                                   |
 | -------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `src/routes`         | The home page, the docs pages, the error page, and the generated files                                     |
-| `src/lib/server`     | The Markdown pipeline and the model of the docs: pages, navigation, and search                             |
-| `src/lib/build`      | The Vite plugin that fetches the docs                                                                      |
+| `src/lib/build`      | The Vite plugin that fetches the docs and writes them as pages, with their navigation and links            |
+| `src/lib/markdown`   | The docs page template, the code block and table components, and the Swift grammar for highlighting        |
 | `src/lib/components` | The header, the docs navigation, the search dialog, the showcase for the example app, and the scene canvas |
 | `src/lib/scene`      | The factory, the belt, the parts, the phone, and the iOS screen it draws                                   |
 | `scripts`            | The external link check                                                                                    |

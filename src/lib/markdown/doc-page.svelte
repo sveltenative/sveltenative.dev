@@ -1,52 +1,51 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
-  import { on } from "svelte/events";
+  import type { PluginData } from "mdsvex/compile";
+  import type { Snippet } from "svelte";
+  import { toc_tree } from "@mdsvex/plugin-toc";
+  import type { DocsPath, PageLink } from "#lib/docs.js";
   import OnThisPage from "#lib/components/on-this-page.svelte";
-  import { renderDiagrams } from "#lib/diagrams.js";
-  import { scheme } from "#lib/scheme.svelte.js";
-  import type { PageData } from "./$types";
+  import { setPageTitle } from "#lib/markdown/context.js";
+  import { docsHref } from "#lib/paths.js";
 
-  const { data }: { data: PageData } = $props();
-  const doc = $derived(data.page);
-  const topId = $derived(doc.titleId ?? "top");
-  const pageTitle = $derived(`${doc.title} • Svelte Native Docs`);
+  const {
+    title,
+    title_id: titleId,
+    group,
+    description,
+    path,
+    edit_url: editUrl,
+    previous,
+    next,
+    plugin_data: pluginData,
+    children,
+  }: {
+    title: string;
+    title_id: string;
+    group: string;
+    description: string;
+    path: DocsPath;
+    edit_url: string;
+    previous?: PageLink;
+    next?: PageLink;
+    plugin_data?: PluginData;
+    children: Snippet;
+  } = $props();
 
-  let announcement = $state("");
+  const pageTitle = $derived(`${title} • Svelte Native Docs`);
+  const toc = $derived(toc_tree(pluginData?.toc?.headings ?? []));
 
-  function diagrams(node: HTMLElement): void {
-    if (doc.hasDiagram) void renderDiagrams(node, scheme.current);
-  }
-
-  function copyButtons(node: HTMLElement): () => void {
-    return on(node, "click", (event) => {
-      if (!(event.target instanceof Element)) return;
-      const button = event.target.closest<HTMLElement>(".code-copy");
-      if (button != null) void copy(button);
-    });
-  }
-
-  async function copy(button: HTMLElement): Promise<void> {
-    const code = button.closest(".code-block")?.querySelector("pre code");
-    if (code == null) return;
-    await navigator.clipboard.writeText(code.textContent);
-    button.dataset.copied = "";
-    announcement = "Copied to clipboard";
-    setTimeout(() => {
-      delete button.dataset.copied;
-      announcement = "";
-    }, 1600);
-  }
+  setPageTitle(() => title);
 </script>
 
 <svelte:head>
   <title>{pageTitle}</title>
-  <meta name="description" content={doc.description} />
-  <link rel="canonical" href="https://sveltenative.dev/{doc.path}" />
+  <meta name="description" content={description} />
+  <link rel="canonical" href="https://sveltenative.dev/{path}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Svelte Native" />
-  <meta property="og:url" content="https://sveltenative.dev/{doc.path}" />
+  <meta property="og:url" content="https://sveltenative.dev/{path}" />
   <meta property="og:title" content={pageTitle} />
-  <meta property="og:description" content={doc.description} />
+  <meta property="og:description" content={description} />
   <meta property="og:image" content="https://sveltenative.dev/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
@@ -56,26 +55,24 @@
   class="px-5 pbs-10 pbe-24 min-inline-0 sm:px-8 md:px-12 md:pbs-14"
 >
   <header>
-    <p class="font-sans text-[13px] text-fg-4">{doc.group}</p>
+    <p class="font-sans text-[13px] text-fg-4">{group}</p>
     <h1
-      id={topId}
+      id={titleId}
       class="mbs-1 scroll-mbs-[calc(var(--spacing-nav)+1.5rem)] font-display text-[2.25rem]/[1.15] text-balance text-fg-1 md:text-[3.25rem]"
     >
-      {doc.title}
+      {title}
     </h1>
   </header>
 
-  <OnThisPage toc={doc.toc} title={doc.title} {topId} isAside={false} />
+  <OnThisPage {toc} {title} topId={titleId} isAside={false} />
 
-  <div class="prose mbs-8" {@attach copyButtons} {@attach diagrams}>
-    {@html doc.html}
+  <div class="prose mbs-8">
+    {@render children()}
   </div>
-
-  <p class="sr-only" role="status">{announcement}</p>
 
   <footer class="mbs-20 border-bs border-line pbs-6 font-sans">
     <a
-      href={doc.editUrl}
+      href={editUrl}
       rel="external"
       class="inline-flex items-center gap-2 text-[15px] text-fg-3 no-underline hover:text-fg-1 hover:underline hover:underline-offset-3"
     >
@@ -94,31 +91,31 @@
       aria-label="Previous and next pages"
       class="mbs-8 grid gap-4 sm:grid-cols-2"
     >
-      {#if doc.previous != null}
+      {#if previous != null}
         <a
-          href={resolve(doc.previous.path)}
+          href={docsHref(previous.path)}
           rel="prev"
           class="group block rounded-lg border border-line px-4 py-3 no-underline transition-colors hover:border-fg-4"
         >
           <span class="block text-[13px] text-fg-4">Previous</span>
           <span
             class="block font-body text-(length:--prose-size) text-fg-1 group-hover:text-accent"
-            >{doc.previous.label}</span
+            >{previous.label}</span
           >
         </a>
       {:else}
         <span class="max-sm:hidden"></span>
       {/if}
-      {#if doc.next != null}
+      {#if next != null}
         <a
-          href={resolve(doc.next.path)}
+          href={docsHref(next.path)}
           rel="next"
           class="group block rounded-lg border border-line px-4 py-3 text-end no-underline transition-colors hover:border-fg-4"
         >
           <span class="block text-[13px] text-fg-4">Next</span>
           <span
             class="block font-body text-(length:--prose-size) text-fg-1 group-hover:text-accent"
-            >{doc.next.label}</span
+            >{next.label}</span
           >
         </a>
       {/if}
@@ -126,4 +123,4 @@
   </footer>
 </main>
 
-<OnThisPage toc={doc.toc} title={doc.title} {topId} isAside />
+<OnThisPage {toc} {title} topId={titleId} isAside />

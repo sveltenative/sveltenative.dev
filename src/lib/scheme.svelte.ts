@@ -39,6 +39,7 @@ class SchemeState {
       matchMedia("(prefers-color-scheme: dark)").matches === (next === "dark");
     store(isSystem ? undefined : next);
     document.documentElement.dataset.scheme = next;
+    document.documentElement.classList.toggle("dark", next === "dark");
   }
 }
 

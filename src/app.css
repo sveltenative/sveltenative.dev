@@ -7,6 +7,7 @@
 @import "@fontsource/fira-sans/500.css";
 @import "@fontsource/fira-mono/400.css";
 @import "@fontsource/fira-mono/500.css";
+@import "@twinkleplop/theme-github";
 
 @custom-variant hover (&:not(:where(html[data-pointer="coarse"] *)):hover);
 @custom-variant dark (&:where([data-scheme="dark"], [data-scheme="dark"] *));
@@ -73,14 +74,6 @@
   --selection: hsl(204 100% 63% / 0.28);
 
   --code-foreground: var(--fg-2);
-  --code-token-keyword: hsl(214 75% 40%);
-  --code-token-string: hsl(30 85% 29%);
-  --code-token-constant: hsl(184 75% 26%);
-  --code-token-function: hsl(12 82% 41%);
-  --code-token-parameter: hsl(262 40% 42%);
-  --code-token-punctuation: hsl(220 6% 40%);
-  --code-token-comment: hsl(220 6% 45%);
-  --code-token-link: var(--code-token-keyword);
 }
 
 @media (min-resolution: 1.75x) {
@@ -109,13 +102,6 @@
   --selection: hsl(204 100% 63% / 0.3);
 
   --code-foreground: hsl(220 10% 82%);
-  --code-token-keyword: hsl(210 85% 72%);
-  --code-token-string: hsl(38 48% 70%);
-  --code-token-constant: hsl(176 42% 64%);
-  --code-token-function: hsl(16 78% 72%);
-  --code-token-parameter: hsl(262 45% 78%);
-  --code-token-punctuation: hsl(220 6% 62%);
-  --code-token-comment: hsl(220 6% 56%);
 }
 
 @utility hero-backdrop {
@@ -309,30 +295,41 @@
       border-radius: 0 0.375rem 0.375rem 0;
       padding: 0.85rem 1.1rem;
       font-size: var(--prose-size-small);
+    }
+
+    & .callout-title {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font: 500 0.875rem / 1.4 var(--font-sans);
+      color: var(--callout, var(--fg-3));
+    }
+
+    & .callout-icon {
+      flex: none;
+    }
+
+    & .callout-body {
+      margin-block-start: 0.6em;
 
       & > * + * {
         margin-block-start: 0.6em;
       }
     }
 
-    & .callout-title {
-      font: 500 0.875rem / 1.4 var(--font-sans);
-      color: var(--callout, var(--fg-3));
-    }
-
-    & .callout-tip {
+    & .callout[data-kind="tip"] {
       --callout: hsl(150 55% 32%);
     }
 
-    & .callout-important {
+    & .callout[data-kind="important"] {
       --callout: hsl(262 50% 50%);
     }
 
-    & .callout-warning {
+    & .callout[data-kind="warning"] {
       --callout: hsl(36 90% 38%);
     }
 
-    & .callout-caution {
+    & .callout[data-kind="caution"] {
       --callout: var(--fg-accent);
     }
 
@@ -491,53 +488,73 @@
       }
     }
 
-    & pre span {
-      &.k {
-        color: var(--code-token-keyword);
+    & .twinkleplop {
+      & .highlight,
+      & .highlighted-word {
+        background: color-mix(in oklab, var(--fg-accent) 14%, transparent);
       }
-      &.s {
-        color: var(--code-token-string);
+
+      & .l.highlight,
+      & .l.diff-add,
+      & .l.diff-del {
+        display: inline-block;
+        min-inline-size: 100%;
       }
-      &.n {
-        color: var(--code-token-constant);
+
+      & .diff-add {
+        background: color-mix(in oklab, hsl(140 60% 45%) 18%, transparent);
       }
-      &.f {
-        color: var(--code-token-function);
+
+      & .diff-del {
+        background: color-mix(in oklab, hsl(0 70% 55%) 18%, transparent);
       }
-      &.a {
-        color: var(--code-token-parameter);
-      }
-      &.p {
-        color: var(--code-token-punctuation);
-      }
-      &.c {
-        color: var(--code-token-comment);
-      }
-      &.l {
-        color: var(--code-token-link);
+
+      &.has-focus .l:not(.focus) {
+        opacity: 0.5;
       }
     }
 
     & .diagram {
+      --pele-bg: var(--bg-2);
+      --pele-fg: var(--fg-1);
+      --pele-muted: var(--fg-3);
+      --pele-line: var(--fg-3);
+      --pele-surface: var(--bg-1);
+      --pele-surface-alt: var(--bg-3);
+      --pele-border: var(--fg-4);
+      --pele-accent: var(--fg-accent);
+      --pele-font: var(--font-sans);
+      --pele-radius: 6px;
       margin-block: 1.5rem;
       padding: 1.25rem;
       border: 1px solid var(--border);
       border-radius: 0.5rem;
       background: var(--bg-2);
+    }
+
+    & .diagram-svg {
       overflow-x: auto;
 
-      & svg {
+      & > svg {
+        display: block;
         margin-inline: auto;
         max-inline-size: 100%;
         height: auto;
+      }
+    }
 
-        & .node rect {
-          rx: 6px;
-        }
+    & .diagram-source {
+      margin-block-start: 1rem;
+      border: 0;
+      padding: 0;
+
+      & > summary {
+        font-size: 0.8125rem;
+        color: var(--fg-3);
       }
 
-      & pre {
-        padding: 0;
+      & .code-block {
+        margin-block-end: 0;
       }
     }
   }

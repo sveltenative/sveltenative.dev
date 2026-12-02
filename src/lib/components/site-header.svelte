@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { Path } from "$app/types";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import type { NavGroup } from "#lib/docs.js";
@@ -15,7 +14,7 @@
     { path: "docs/reference", label: "Reference" },
   ] as const;
 
-  function isCurrent(target: Path): boolean {
+  function isCurrent(target: "docs" | "docs/reference"): boolean {
     const current = page.url.pathname;
     const href = resolve(target);
     const isReference = current.startsWith(resolve("docs/reference"));

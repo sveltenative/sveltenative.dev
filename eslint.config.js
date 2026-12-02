@@ -141,11 +141,6 @@ export default antfu({
     rules: { "unicorn/consistent-boolean-name": "off" },
   })
   .append({
-    name: "local/rendered-docs",
-    files: ["src/routes/docs/[[]...slug[]]/+page.svelte"],
-    rules: { "svelte/no-at-html-tags": "off" },
-  })
-  .append({
     name: "local/plain-text-parser",
     files: [GLOB_STYLE, GLOB_MARKDOWN, GLOB_XML, GLOB_HTML],
     languageOptions: { parser: parserPlain },

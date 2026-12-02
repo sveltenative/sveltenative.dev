@@ -1,13 +1,13 @@
 <script lang="ts">
+  import type { TocNode } from "@mdsvex/plugin-toc";
   import { afterNavigate } from "$app/navigation";
-  import type { TocEntry } from "#lib/docs.js";
 
   const {
     toc,
     title,
     topId,
     isAside,
-  }: { toc: Array<TocEntry>; title: string; topId: string; isAside: boolean } =
+  }: { toc: Array<TocNode>; title: string; topId: string; isAside: boolean } =
     $props();
 
   let current = $state("");
@@ -31,7 +31,7 @@
     if (isAside) update();
   });
 
-  function isWithin(entry: TocEntry): boolean {
+  function isWithin(entry: TocNode): boolean {
     return (
       entry.id === current ||
       entry.children.some((child) => child.id === current)
@@ -44,16 +44,6 @@
     if (isAside && frame === 0) frame = requestAnimationFrame(update);
   }}
 />
-
-{#snippet label(entry: TocEntry)}
-  {#each entry.segments as segment, index (index)}
-    {#if segment.isCode}
-      <code class="font-mono text-[0.85em]">{segment.text}</code>
-    {:else}
-      {segment.text}
-    {/if}
-  {/each}
-{/snippet}
 
 {#snippet list()}
   <ul class="flex flex-col gap-1.5">
@@ -82,7 +72,7 @@
               "text-fg-1 underline": isAside && current === entry.id,
               "text-fg-3": !isAside || current !== entry.id,
             },
-          ]}>{@render label(entry)}</a
+          ]}>{entry.text}</a
         >
         {#if entry.children.length > 0 && (!isAside || isActive)}
           <ul class="mbs-1.5 flex flex-col gap-1.5 ps-4">
@@ -96,7 +86,7 @@
                       "text-fg-1 underline": isAside && current === child.id,
                       "text-fg-3": !isAside || current !== child.id,
                     },
-                  ]}>{@render label(child)}</a
+                  ]}>{child.text}</a
                 >
               </li>
             {/each}

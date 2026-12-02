@@ -1,6 +1,5 @@
-import { getDocs } from "#lib/server/docs.js";
+import docs from "virtual:docs-source";
 
-export async function load() {
-  const docs = await getDocs();
+export function load() {
   return { navigation: docs.navigation };
 }

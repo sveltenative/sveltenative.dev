@@ -1,12 +1,11 @@
-import { getDocs } from "#lib/server/docs.js";
+import docs from "virtual:docs-source";
 
 export const prerender = true;
 
 const SUMMARY =
   "Svelte Native compiles Svelte 5 apps to native SwiftUI views on iOS and iPadOS.";
 
-export async function GET() {
-  const docs = await getDocs();
+export function GET() {
   let text = `# Svelte Native\n\n> ${SUMMARY}\n\nThe full docs in one file are at https://sveltenative.dev/llms-full.txt.\n`;
   for (const group of docs.navigation) {
     text += `\n## ${group.title}\n\n`;

@@ -11,12 +11,14 @@
           try {
             stored = localStorage.getItem("sveltenative:scheme");
           } catch {}
-          document.documentElement.dataset.scheme =
+          const scheme =
             stored === "light" || stored === "dark"
               ? stored
               : query.matches
                 ? "dark"
                 : "light";
+          document.documentElement.dataset.scheme = scheme;
+          document.documentElement.classList.toggle("dark", scheme === "dark");
         };
         apply();
         if (/Mac|iPhone|iPad/.test(navigator.platform))

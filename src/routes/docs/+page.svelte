@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
+  import { docsHref } from "#lib/paths.js";
   import type { PageData } from "./$types";
 
   const { data }: { data: PageData } = $props();
@@ -69,7 +70,7 @@
             {#each sections as item (item.path)}
               <li>
                 <a
-                  href={resolve(item.path)}
+                  href={docsHref(item.path)}
                   class="text-fg-1 no-underline hover:text-accent hover:underline hover:underline-offset-3"
                   >{item.label}</a
                 >
@@ -81,7 +82,7 @@
             {#each group.pages as item (item.path)}
               <li>
                 <a
-                  href={resolve(item.path)}
+                  href={docsHref(item.path)}
                   class="group -mx-3 block rounded-md px-3 py-2.5 no-underline transition-colors hover:bg-bg-2"
                 >
                   <span

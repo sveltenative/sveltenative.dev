@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import type { NavGroup } from "#lib/docs.js";
+  import { docsHref } from "#lib/paths.js";
 
   const {
     navigation,
@@ -18,7 +18,7 @@
         </h2>
         <ul>
           {#each group.pages as item (item.path)}
-            {const href = $derived(resolve(item.path))}
+            {const href = $derived(docsHref(item.path))}
             {const isCurrent = $derived(page.url.pathname === href)}
             <li>
               <a

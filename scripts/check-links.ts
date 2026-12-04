@@ -47,7 +47,7 @@ function probeOf(url: string): string {
   const { hostname, pathname } = new URL(url);
   const name = /^\/package\/(.+)$/.exec(pathname)?.[1];
   if (hostname === "www.npmjs.com" && name != null) {
-    return `https://registry.npmjs.org/${name.replace("/", "%2F")}`;
+    return `https://registry.npmjs.org/${name.replaceAll("/", "%2F")}`;
   }
   return url;
 }

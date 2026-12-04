@@ -7,6 +7,8 @@ node_modules
 .wrangler
 /.svelte-kit
 /build
+/.docs-source
+/src/routes/docs/(content)
 
 # OS
 .DS_Store
@@ -25,4 +27,3 @@ vite.config.ts.timestamp-*
 # Local
 screenshots
 .cloudflare
-.scratch-old

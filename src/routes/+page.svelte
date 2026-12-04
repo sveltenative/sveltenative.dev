@@ -6,7 +6,7 @@
 
   const TITLE = "Svelte Native • Native development for the rest of us";
   const DESCRIPTION =
-    "Svelte Native is a native app platform built on the Svelte compiler, starting with iOS and iPadOS. It's coming soon, and you can follow its progress on GitHub.";
+    "Svelte Native, a native app platform built on the Svelte compiler, is coming soon, and you can follow its progress on GitHub.";
   const IMAGE = "https://sveltenative.dev/og-image.png";
   const IMAGE_ALT =
     "The Svelte Native logo, two interlocked orange links, beside the words Svelte Native and Native development for the rest of us";
@@ -96,7 +96,7 @@
       <p
         class="mbs-3.5 font-sans text-[15px] leading-normal text-pretty text-fg-3 max-inline-[20em] lg:max-inline-[30em]"
       >
-        Coming first to iOS and iPadOS, with Android to follow. <a
+        <a
           href="#updates"
           class="text-fg-2 underline decoration-fg-4 underline-offset-3 hover:decoration-current"
           >Sign up at the bottom of the page</a
@@ -133,10 +133,8 @@
         web view in between.
       </p>
       <p class="mbe-[0.75em]">
-        Your app looks and behaves the way people on that device expect, and it
-        respects their accessibility and display settings. It starts with iOS
-        and iPadOS, with Android and other platforms to follow from the same
-        code.
+        Your app looks and behaves the way people on that device expect and
+        respects their accessibility and display settings.
       </p>
       <p>It's still early, and a lot will change before 1.0.</p>
     </div>

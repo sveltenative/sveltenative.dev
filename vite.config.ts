@@ -11,6 +11,7 @@ import path from "node:path";
 import { defineConfig, loadEnv } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
 import { DIAGRAM_FONT, DocsContent } from "#lib/build/content.js";
+import { nestedHeadingIds } from "#lib/build/headings.js";
 import { prepareSource } from "#lib/build/source.js";
 import { docsSource } from "#lib/build/vite-plugin.js";
 import * as swift from "#lib/markdown/swift.js";
@@ -38,12 +39,16 @@ export default defineConfig(async ({ mode, command }) => {
       mdsvex({
         extensions: [".md"],
         heading_ids: true,
-        templates: { default: "#lib/markdown/doc-page.svelte" },
+        templates: {
+          default: "#lib/markdown/doc-page.svelte",
+          overview: "#lib/markdown/docs-home.svelte",
+        },
         components: "#lib/markdown/components.ts",
         highlight: {
           languages: { swift, text, metal: "cpp", xcconfig: "ini" },
         },
         plugins: [
+          nestedHeadingIds(),
           callouts({ css: false }),
           anchors({ attrs: { class: "permalink" } }),
           toc(),

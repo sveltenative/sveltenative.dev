@@ -6,22 +6,28 @@ export const REPOSITORY = "sveltenative/sveltenative";
 
 export const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
 
-const SPARSE_PATHS = ["docs", ".github/assets"];
+export const DOCS = "documentation/docs";
 
 export type DocsSource = {
   directory: string;
   commit: string;
-  tree: string;
+  tree: string | null;
   ref: string;
-  files: Array<string>;
 };
 
 function git(directory: string, args: Array<string>): string {
   return execFileSync("git", ["-C", directory, ...args], {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
-    maxBuffer: 64 * 1024 * 1024,
   }).trim();
+}
+
+function treeOf(directory: string): string | null {
+  try {
+    return git(directory, ["rev-parse", `HEAD:${DOCS}`]);
+  } catch {
+    return null;
+  }
 }
 
 function fetchCheckout(directory: string, ref: string): void {
@@ -40,10 +46,10 @@ function fetchCheckout(directory: string, ref: string): void {
       ],
       { stdio: ["ignore", "ignore", "pipe"] },
     );
-    git(directory, ["sparse-checkout", "set", ...SPARSE_PATHS]);
+    git(directory, ["sparse-checkout", "set", DOCS]);
     return;
   }
-  git(directory, ["sparse-checkout", "set", ...SPARSE_PATHS]);
+  git(directory, ["sparse-checkout", "set", DOCS]);
   git(directory, [
     "fetch",
     "--quiet",
@@ -63,17 +69,16 @@ export function prepareSource(options: {
 }): DocsSource {
   if (options.local != null && options.local !== "") {
     const directory = path.resolve(options.root, options.local);
-    if (!existsSync(path.join(directory, "docs"))) {
+    if (!existsSync(path.join(directory, ".git"))) {
       throw new Error(
-        `DOCS_SOURCE points at ${directory}, which has no docs folder.`,
+        `DOCS_SOURCE points at ${directory}, which isn't a Git checkout.`,
       );
     }
     return {
       directory,
       commit: git(directory, ["rev-parse", "HEAD"]),
-      tree: git(directory, ["rev-parse", "HEAD:docs"]),
+      tree: treeOf(directory),
       ref: "local",
-      files: git(directory, ["ls-files"]).split("\n"),
     };
   }
 
@@ -81,15 +86,11 @@ export function prepareSource(options: {
   try {
     fetchCheckout(directory, options.ref);
   } catch (error) {
-    if (
-      !options.isOfflineAllowed ||
-      !existsSync(path.join(directory, "docs"))
-    ) {
+    if (!options.isOfflineAllowed || !existsSync(path.join(directory, ".git")))
       throw new Error(
         `Couldn't fetch the docs from ${REPOSITORY} at ${options.ref}.`,
         { cause: error },
       );
-    }
     console.warn(
       `Couldn't update the docs, so the site uses the copy in ${directory}.`,
     );
@@ -97,8 +98,7 @@ export function prepareSource(options: {
   return {
     directory,
     commit: git(directory, ["rev-parse", "HEAD"]),
-    tree: git(directory, ["rev-parse", "HEAD:docs"]),
+    tree: treeOf(directory),
     ref: options.ref,
-    files: git(directory, ["ls-tree", "-r", "--name-only", "HEAD"]).split("\n"),
   };
 }

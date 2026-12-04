@@ -1,6 +1,6 @@
 import docs from "virtual:docs-source";
 
-export const prerender = true;
+export const prerender = docs.navigation.length > 0;
 
 export function GET() {
   return new Response(docs.sources.join("\n\n"), {

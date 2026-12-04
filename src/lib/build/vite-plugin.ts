@@ -1,5 +1,4 @@
 import type { Plugin } from "vite";
-import path from "node:path";
 import type { DocsContent } from "#lib/build/content.js";
 import type { DocsSource } from "#lib/build/source.js";
 
@@ -24,8 +23,7 @@ export function docsSource(source: DocsSource, content: DocsContent): Plugin {
       })};`;
     },
     configureServer(server) {
-      const docs = path.join(source.directory, "docs");
-      server.watcher.add(docs);
+      server.watcher.add(content.root);
       const regenerate = async (): Promise<void> => {
         try {
           await content.write();
@@ -38,7 +36,7 @@ export function docsSource(source: DocsSource, content: DocsContent): Plugin {
         server.ws.send({ type: "full-reload" });
       };
       server.watcher.on("all", (_event, file) => {
-        if (file.startsWith(docs)) void regenerate();
+        if (file.startsWith(content.root)) void regenerate();
       });
     },
   };

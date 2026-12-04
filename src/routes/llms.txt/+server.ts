@@ -1,9 +1,9 @@
 import docs from "virtual:docs-source";
 
-export const prerender = true;
+export const prerender = docs.navigation.length > 0;
 
 const SUMMARY =
-  "Svelte Native compiles Svelte 5 apps to native SwiftUI views on iOS and iPadOS.";
+  "Svelte Native is a native app platform built on the Svelte compiler.";
 
 export function GET() {
   let text = `# Svelte Native\n\n> ${SUMMARY}\n\nThe full docs in one file are at https://sveltenative.dev/llms-full.txt.\n`;

@@ -9,7 +9,6 @@
 
   const {
     title,
-    title_id: titleId,
     group,
     description,
     path,
@@ -20,7 +19,6 @@
     children,
   }: {
     title: string;
-    title_id: string;
     group: string;
     description: string;
     path: DocsPath;
@@ -57,14 +55,14 @@
   <header>
     <p class="font-sans text-[13px] text-fg-4">{group}</p>
     <h1
-      id={titleId}
+      id="top"
       class="mbs-1 scroll-mbs-[calc(var(--spacing-nav)+1.5rem)] font-display text-[2.25rem]/[1.15] text-balance text-fg-1 md:text-[3.25rem]"
     >
       {title}
     </h1>
   </header>
 
-  <OnThisPage {toc} {title} topId={titleId} isAside={false} />
+  <OnThisPage {toc} {title} isAside={false} />
 
   <div class="prose mbs-8">
     {@render children()}
@@ -123,4 +121,4 @@
   </footer>
 </main>
 
-<OnThisPage {toc} {title} topId={titleId} isAside />
+<OnThisPage {toc} {title} isAside />

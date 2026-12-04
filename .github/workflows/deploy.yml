@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+env:
+  DOCS_REF: main
+
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -21,7 +24,7 @@ jobs:
     outputs:
       deploy: ${{ steps.compare.outputs.deploy }}
     steps:
-      - name: Compare the live docs with the main repository
+      - name: Compare the live docs with the library's documentation tree
         id: compare
         env:
           GH_TOKEN: ${{ github.token }}
@@ -31,10 +34,17 @@ jobs:
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          latest=$(gh api repos/sveltenative/sveltenative/contents --jq '.[] | select(.name == "docs") | .sha')
-          live=$(curl -fsS https://sveltenative.dev/version.json | jq -r '.docs' || echo "")
-          echo "Live docs: ${live:-unknown}. Docs on main: $latest."
-          if [ -n "$latest" ] && [ "$latest" != "$live" ]; then
+          if ! latest=$(gh api "repos/sveltenative/sveltenative/contents/documentation?ref=$DOCS_REF" --jq '.[] | select(.name == "docs" and .type == "dir") | .sha' 2> gh.log); then
+            if ! grep -q "HTTP 404" gh.log; then
+              cat gh.log
+              exit 1
+            fi
+            latest=""
+          fi
+          latest=${latest:-none}
+          live=$(curl -fsS https://sveltenative.dev/version.json | jq -r '.docs // "none"' || echo "unknown")
+          echo "Live docs: $live. Docs on $DOCS_REF: $latest."
+          if [ "$latest" != "$live" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=false" >> "$GITHUB_OUTPUT"

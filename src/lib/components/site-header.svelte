@@ -5,22 +5,16 @@
   import Lockup from "#lib/components/lockup.svelte";
   import MobileMenu from "#lib/components/mobile-menu.svelte";
   import ThemeToggle from "#lib/components/theme-toggle.svelte";
+  import { docsHref } from "#lib/paths.js";
   import { searchState } from "#lib/search.svelte.js";
 
-  const { navigation }: { navigation: Array<NavGroup> | undefined } = $props();
+  const { navigation }: { navigation: Array<NavGroup> } = $props();
 
-  const links = [
-    { path: "docs", label: "Docs" },
-    { path: "docs/reference", label: "Reference" },
-  ] as const;
-
-  function isCurrent(target: "docs" | "docs/reference"): boolean {
-    const current = page.url.pathname;
-    const href = resolve(target);
-    const isReference = current.startsWith(resolve("docs/reference"));
-    if (target === "docs/reference") return isReference;
-    return (current === href || current.startsWith(`${href}/`)) && !isReference;
-  }
+  const hasDocs = $derived(navigation.length > 0);
+  const isInDocs = $derived(
+    page.url.pathname === docsHref("docs") ||
+      page.url.pathname.startsWith(`${docsHref("docs")}/`),
+  );
 </script>
 
 <header
@@ -34,64 +28,65 @@
     <Lockup class="block-7.5 inline-auto max-md:block-7" />
   </a>
 
-  <nav aria-label="Primary" class="flex gap-1 max-md:hidden">
-    {#each links as link (link.path)}
-      {const isActive = $derived(isCurrent(link.path))}
+  {#if hasDocs}
+    <nav aria-label="Primary" class="flex gap-1 max-md:hidden">
       <a
-        href={resolve(link.path)}
-        aria-current={isActive ? "page" : undefined}
+        href={docsHref("docs")}
+        aria-current={isInDocs ? "page" : undefined}
         class={[
           "rounded-md px-3 py-2 font-sans text-[15px] no-underline transition-colors hover:text-fg-1",
           {
             "text-fg-1 underline decoration-accent decoration-2 underline-offset-[0.6em]":
-              isActive,
-            "text-fg-3": !isActive,
+              isInDocs,
+            "text-fg-3": !isInDocs,
           },
-        ]}>{link.label}</a
+        ]}>Docs</a
       >
-    {/each}
-  </nav>
+    </nav>
+  {/if}
 
   <div class="ms-auto flex items-center gap-1">
-    <button
-      type="button"
-      class="group flex items-center gap-2.5 rounded-lg border border-line bg-bg-2 ps-3 pe-2 font-sans text-[15px] text-fg-4 transition-colors block-9.5 inline-56 hover:border-fg-4 hover:text-fg-3 active:scale-[0.99] lg:inline-64 max-md:hidden"
-      aria-keyshortcuts="Meta+K Control+K"
-      onclick={() => {
-        searchState.isOpen = true;
-      }}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        class="fill-none stroke-current stroke-[1.8] [stroke-linecap:round] block-4.5 inline-4.5"
-        ><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.4-4.4" /></svg
+    {#if hasDocs}
+      <button
+        type="button"
+        class="group flex items-center gap-2.5 rounded-lg border border-line bg-bg-2 ps-3 pe-2 font-sans text-[15px] text-fg-4 transition-colors block-9.5 inline-56 hover:border-fg-4 hover:text-fg-3 active:scale-[0.99] lg:inline-64 max-md:hidden"
+        aria-keyshortcuts="Meta+K Control+K"
+        onclick={() => {
+          searchState.isOpen = true;
+        }}
       >
-      Search
-      <kbd
-        class="ms-auto rounded-sm border border-line bg-bg-1 px-1.5 py-px font-sans text-xs text-fg-4 [:root[data-platform=apple]_&]:hidden"
-        >Ctrl K</kbd
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          class="fill-none stroke-current stroke-[1.8] [stroke-linecap:round] block-4.5 inline-4.5"
+          ><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.4-4.4" /></svg
+        >
+        Search
+        <kbd
+          class="ms-auto rounded-sm border border-line bg-bg-1 px-1.5 py-px font-sans text-xs text-fg-4 [:root[data-platform=apple]_&]:hidden"
+          >Ctrl K</kbd
+        >
+        <kbd
+          class="ms-auto hidden rounded-sm border border-line bg-bg-1 px-1.5 py-px font-sans text-xs text-fg-4 [:root[data-platform=apple]_&]:inline"
+          >⌘K</kbd
+        >
+      </button>
+      <button
+        type="button"
+        aria-label="Search the docs"
+        class="grid place-items-center rounded-md text-fg-3 block-10 inline-10 hover:bg-bg-3 hover:text-fg-1 md:hidden"
+        onclick={() => {
+          searchState.isOpen = true;
+        }}
       >
-      <kbd
-        class="ms-auto hidden rounded-sm border border-line bg-bg-1 px-1.5 py-px font-sans text-xs text-fg-4 [:root[data-platform=apple]_&]:inline"
-        >⌘K</kbd
-      >
-    </button>
-    <button
-      type="button"
-      aria-label="Search the docs"
-      class="grid place-items-center rounded-md text-fg-3 block-10 inline-10 hover:bg-bg-3 hover:text-fg-1 md:hidden"
-      onclick={() => {
-        searchState.isOpen = true;
-      }}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        class="fill-none stroke-current stroke-[1.8] [stroke-linecap:round] block-5 inline-5"
-        ><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.4-4.4" /></svg
-      >
-    </button>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          class="fill-none stroke-current stroke-[1.8] [stroke-linecap:round] block-5 inline-5"
+          ><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.4-4.4" /></svg
+        >
+      </button>
+    {/if}
 
     <a
       href="https://github.com/sveltenative/sveltenative"
@@ -122,6 +117,6 @@
       </svg>
     </a>
     <ThemeToggle />
-    <MobileMenu {links} {navigation} />
+    <MobileMenu {navigation} />
   </div>
 </header>

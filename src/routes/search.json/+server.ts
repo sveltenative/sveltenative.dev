@@ -3,7 +3,7 @@ import { json } from "@sveltejs/kit";
 import docs from "virtual:docs-source";
 import type { NavPage, SearchBlock } from "#lib/docs.js";
 
-export const prerender = true;
+export const prerender = docs.navigation.length > 0;
 
 const texts = import.meta.glob<DocumentText>("/src/routes/docs/**/+page.md", {
   query: "?text",

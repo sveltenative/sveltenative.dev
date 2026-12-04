@@ -1,7 +1,12 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
+  import { docsHref } from "#lib/paths.js";
   import { searchState } from "#lib/search.svelte.js";
+
+  const hasDocs = $derived(
+    Array.isArray(page.data.navigation) && page.data.navigation.length > 0,
+  );
 </script>
 
 <svelte:head>
@@ -21,18 +26,20 @@
   <p
     class="mbs-2 flex flex-wrap justify-center gap-x-6 gap-y-2 font-sans text-lg"
   >
-    <a
-      href={resolve("docs")}
-      class="text-accent no-underline hover:underline hover:underline-offset-4"
-      >Browse the docs</a
-    >
-    <button
-      type="button"
-      class="text-accent hover:underline hover:underline-offset-4"
-      onclick={() => {
-        searchState.isOpen = true;
-      }}>Search the docs</button
-    >
+    {#if hasDocs}
+      <a
+        href={docsHref("docs")}
+        class="text-accent no-underline hover:underline hover:underline-offset-4"
+        >Browse the docs</a
+      >
+      <button
+        type="button"
+        class="text-accent hover:underline hover:underline-offset-4"
+        onclick={() => {
+          searchState.isOpen = true;
+        }}>Search the docs</button
+      >
+    {/if}
     <a
       href={resolve("")}
       class="text-fg-2 no-underline hover:underline hover:underline-offset-4"

@@ -11,7 +11,7 @@
 
 <nav aria-label="Docs">
   <ul class="flex flex-col gap-8">
-    {#each navigation as group (group.title)}
+    {#each navigation as group, index (index)}
       <li>
         <h2 class="mbe-1.5 font-display text-xl/tight text-fg-1">
           {group.title}

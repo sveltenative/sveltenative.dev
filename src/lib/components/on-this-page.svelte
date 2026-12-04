@@ -5,10 +5,8 @@
   const {
     toc,
     title,
-    topId,
     isAside,
-  }: { toc: Array<TocNode>; title: string; topId: string; isAside: boolean } =
-    $props();
+  }: { toc: Array<TocNode>; title: string; isAside: boolean } = $props();
 
   let current = $state("");
   let frame = 0;
@@ -50,7 +48,7 @@
     {#if isAside}
       <li>
         <a
-          href="#{topId}"
+          href="#top"
           class={[
             "no-underline hover:text-fg-1 hover:underline",
             {

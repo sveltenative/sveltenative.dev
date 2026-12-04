@@ -1,10 +1,10 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { page } from "$app/state";
+  import docs from "virtual:docs-source";
   import DocsNav from "#lib/components/docs-nav.svelte";
-  import type { LayoutData } from "./$types";
 
-  const { children, data }: { children: Snippet; data: LayoutData } = $props();
+  const { children }: { children: Snippet } = $props();
 
   function revealCurrent(sidebar: HTMLElement): void {
     if (page.url.pathname === "") return;
@@ -28,7 +28,7 @@
     class="sticky inset-bs-nav scrollbar-thin self-start overflow-y-auto overscroll-contain bg-bg-0 shadow-[inset_-1px_0_0_var(--color-line)] block-[calc(100dvh-var(--spacing-nav))] max-md:hidden"
   >
     <div class="ms-auto px-8 pbs-12 pbe-16 xl:inline-66">
-      <DocsNav navigation={data.navigation} />
+      <DocsNav navigation={docs.navigation} />
     </div>
   </aside>
   {@render children()}

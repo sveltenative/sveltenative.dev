@@ -1,16 +1,10 @@
 <script lang="ts">
   import { afterNavigate } from "$app/navigation";
-  import { resolve } from "$app/paths";
   import type { NavGroup } from "#lib/docs.js";
   import DocsNav from "#lib/components/docs-nav.svelte";
+  import { docsHref } from "#lib/paths.js";
 
-  const {
-    links,
-    navigation,
-  }: {
-    links: ReadonlyArray<{ path: "docs" | "docs/reference"; label: string }>;
-    navigation: Array<NavGroup> | undefined;
-  } = $props();
+  const { navigation }: { navigation: Array<NavGroup> } = $props();
 
   let dialog = $state<HTMLDialogElement>();
 
@@ -51,12 +45,12 @@
     class="flex shrink-0 items-center justify-between border-be border-line ps-5 pe-2 block-nav"
   >
     <nav aria-label="Primary" class="flex gap-4 font-sans text-base">
-      {#each links as link (link.path)}
+      {#if navigation.length > 0}
         <a
-          href={resolve(link.path)}
-          class="text-fg-1 no-underline hover:underline">{link.label}</a
+          href={docsHref("docs")}
+          class="text-fg-1 no-underline hover:underline">Docs</a
         >
-      {/each}
+      {/if}
       <a
         href="https://github.com/sveltenative/sveltenative"
         class="text-fg-1 no-underline hover:underline">GitHub</a
@@ -78,7 +72,7 @@
       >
     </button>
   </div>
-  {#if navigation != null}
+  {#if navigation.length > 0}
     <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-6">
       <DocsNav
         {navigation}

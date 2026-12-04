@@ -4,7 +4,7 @@ declare module "virtual:docs-source" {
   const docs: {
     ref: string;
     commit: string;
-    tree: string;
+    tree: string | null;
     navigation: Array<NavGroup>;
     descriptions: Record<DocsPath, string>;
     sources: Array<string>;

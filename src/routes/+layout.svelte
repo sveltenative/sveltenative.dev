@@ -18,4 +18,6 @@
 
 {@render children()}
 
-<SearchDialog />
+{#if data.navigation.length > 0}
+  <SearchDialog />
+{/if}

@@ -80,7 +80,33 @@
 <button
   type="button"
   aria-label="Search the docs"
-  class="grid place-items-center rounded-md text-fg-3 transition-colors block-11 inline-11 hover:text-fg-1"
+  aria-keyshortcuts="Meta+K Control+K"
+  class="me-2 flex items-center gap-2.5 rounded-lg border border-bg-3 bg-bg-2 ps-3 pe-2 font-sans text-[15px] text-fg-4 transition-colors block-10 inline-52 hover:border-fg-4 hover:text-fg-3 max-md:hidden"
+  onclick={() => dialog?.showModal()}
+>
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    class="fill-none stroke-current stroke-2 [stroke-linecap:round] block-4.5 inline-4.5"
+  >
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+  Search
+  <kbd
+    class="ms-auto rounded-sm border border-bg-3 bg-bg-1 px-1.5 py-px font-sans text-xs text-fg-4 [:root[data-platform=apple]_&]:hidden"
+    >Ctrl K</kbd
+  >
+  <kbd
+    class="ms-auto hidden rounded-sm border border-bg-3 bg-bg-1 px-1.5 py-px font-sans text-xs text-fg-4 [:root[data-platform=apple]_&]:inline"
+    >⌘K</kbd
+  >
+</button>
+
+<button
+  type="button"
+  aria-label="Search the docs"
+  class="grid place-items-center rounded-md text-fg-3 transition-colors block-11 inline-11 hover:text-fg-1 md:hidden"
   onclick={() => dialog?.showModal()}
 >
   <svg
@@ -96,7 +122,7 @@
 <dialog
   bind:this={dialog}
   aria-label="Search the docs"
-  class="m-auto mbs-[10vh] rounded-xl bg-bg-2 p-0 text-fg-2 shadow-[0_24px_64px_rgb(0_0_0/0.5)] inline-[min(40rem,calc(100%-2rem))] backdrop:bg-black/60"
+  class="m-auto mbs-[10vh] rounded-xl bg-bg-2 p-0 text-fg-2 shadow-[0_24px_64px_rgb(0_0_0/0.3)] inline-[min(40rem,calc(100%-2rem))] backdrop:bg-black/60"
   onclick={(event) => {
     if (event.target === dialog) dialog.close();
   }}

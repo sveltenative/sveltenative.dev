@@ -27,7 +27,7 @@
             <a
               href={resolve("/docs/[slug]", { slug: entry.slug })}
               aria-current={entry.slug === current ? "page" : undefined}
-              class="-ms-px block border-s border-transparent py-1 ps-4 font-sans text-[15px] text-fg-3 no-underline transition-colors hover:text-fg-1 aria-[current=page]:border-orange aria-[current=page]:text-fg-1"
+              class="-ms-px block border-s border-transparent py-1 ps-4 font-sans text-[15px] text-fg-3 no-underline transition-colors hover:text-fg-1 aria-[current=page]:border-accent aria-[current=page]:text-fg-1"
               >{entry.title}</a
             >
           </li>

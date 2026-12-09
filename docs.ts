@@ -14,7 +14,7 @@ import path from "node:path";
 import { slug } from "./src/lib/docs/slug.ts";
 
 const REPOSITORY = "https://github.com/sveltenative/sveltenative.git";
-const REF = "dee723c988ee2e556e41cd10f2310a75fb70c7df";
+const REF = "5ddd7958655873372f9c9771befc5d09c91e7467";
 const DOCS = "documentation/docs";
 const PAGE = /^\d+-.+\.md$/;
 const SLUG_LINK = /^([a-z0-9-]+)(?:#(.*))?$/;

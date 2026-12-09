@@ -1,6 +1,6 @@
 {
   "name": "sveltenative-dev",
-  "description": "The coming-soon page for Svelte Native at sveltenative.dev",
+  "description": "The website and docs for Svelte Native at sveltenative.dev",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,6 +16,7 @@
     "lint:fix": "knip --fix && SVELTE_ESLINT_PARSER_EXPERIMENTAL_TS_SYS_HOOK=1 eslint --fix .",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
+    "check:links": "node scripts/check-links.ts",
     "ci": "pnpm run check && pnpm run format && pnpm run lint",
     "deploy": "pnpm run build && cf deploy ./build"
   },
@@ -40,6 +41,7 @@
     "@sveltejs/kit": "3.4.1",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "@tailwindcss/vite": "4.3.5",
+    "@twinkleplop/core": "0.4.1",
     "@twinkleplop/twoslash": "0.3.4",
     "@twinkleplop/twoslash-svelte": "0.3.4",
     "@types/node": "26.6.11",

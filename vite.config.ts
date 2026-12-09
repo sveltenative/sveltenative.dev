@@ -10,6 +10,8 @@ import { mdsvex } from "mdsvex";
 import { defineConfig, loadEnv } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
 import { alerts, docs, rewrite, slugLinks } from "./docs.ts";
+import * as swift from "./src/lib/docs/swift.ts";
+import * as text from "./src/lib/docs/text.ts";
 
 export default defineConfig(({ command, mode }) => {
   const isStrict = command === "build";
@@ -22,7 +24,10 @@ export default defineConfig(({ command, mode }) => {
         extensions: [".md"],
         heading_ids: true,
         templates: { default: "#lib/docs/docs-page.svelte" },
-        highlight: { twoslash: { svelte: true } },
+        highlight: {
+          languages: { swift, text, tree: "text", properties: "ini" },
+          twoslash: { svelte: true },
+        },
         plugins: [
           slugLinks(isStrict),
           link_check({ strict: isStrict }),

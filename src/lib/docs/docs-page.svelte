@@ -7,6 +7,7 @@
   import type { PluginData } from "mdsvex";
   import type { Snippet } from "svelte";
   import { resolve } from "$app/paths";
+  import OnThisPage from "./on-this-page.svelte";
   import { setPagePath } from "./screenshots.ts";
 
   const {
@@ -49,6 +50,7 @@
       >
         {title}
       </h1>
+      <OnThisPage {headings} isAside={false} />
       <div class="docs-content">
         {@render children()}
       </div>
@@ -81,7 +83,7 @@
           <span class="text-[13px] tracking-[0.06em] text-fg-4 uppercase"
             >Previous</span
           >
-          <span class="text-lg text-fg-2 group-hover:text-orange"
+          <span class="text-lg text-fg-2 group-hover:text-accent"
             >{previous.title}</span
           >
         </a>
@@ -95,35 +97,12 @@
           <span class="text-[13px] tracking-[0.06em] text-fg-4 uppercase"
             >Next</span
           >
-          <span class="text-lg text-fg-2 group-hover:text-orange"
+          <span class="text-lg text-fg-2 group-hover:text-accent"
             >{next.title}</span
           >
         </a>
       {/if}
     </nav>
   </main>
-  {#if headings.length > 0}
-    <aside
-      aria-labelledby="on-this-page"
-      class="sticky inset-bs-0 shrink-0 self-start overflow-y-auto pe-12 pbs-10 pbe-16 inline-64 max-block-dvh max-xl:hidden"
-    >
-      <h2
-        id="on-this-page"
-        class="mbe-3 font-sans text-[13px] font-medium tracking-[0.06em] text-fg-4 uppercase"
-      >
-        On this page
-      </h2>
-      <ul class="flex flex-col gap-1.5 font-sans text-[15px]">
-        {#each headings as heading (heading.id)}
-          <li class:ps-4={heading.depth === 3}>
-            <a
-              href="#{heading.id}"
-              class="text-fg-3 no-underline transition-colors hover:text-fg-1"
-              >{heading.text}</a
-            >
-          </li>
-        {/each}
-      </ul>
-    </aside>
-  {/if}
+  <OnThisPage {headings} isAside />
 </div>

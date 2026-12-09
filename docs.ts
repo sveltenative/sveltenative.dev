@@ -1,5 +1,6 @@
 import type { Bundle, NodeView, Rewrite } from "mdsvex";
 import type { Plugin } from "vite";
+import { heading_slug } from "mdsvex/compile";
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
@@ -13,10 +14,11 @@ import path from "node:path";
 import { slug } from "./src/lib/docs/slug.ts";
 
 const REPOSITORY = "https://github.com/sveltenative/sveltenative.git";
-const REF = "cb238a927c3c498d447170a12e452c65f9391510";
+const REF = "dee723c988ee2e556e41cd10f2310a75fb70c7df";
 const DOCS = "documentation/docs";
 const PAGE = /^\d+-.+\.md$/;
-const SLUG_LINK = /^([a-z0-9-]+)(#.*)?$/;
+const SLUG_LINK = /^([a-z0-9-]+)(?:#(.*))?$/;
+const HEADING = /^#{2,6} (.+)$/;
 const FILE_LINK = /^(?![a-z][a-z0-9+.-]*:|[/#])([^?#]+\.md)(#.*)?$/i;
 const FILE_COMMENT =
   /^(```[^\n]*)\n(?:\/\/\/ file: (.+)|<!--- file: (.+?) --->)\n/gm;
@@ -48,6 +50,24 @@ function isDraft(file: string): boolean {
   if (!PAGE.test(path.basename(file))) return false;
   const body = readFileSync(file, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
   return body.trim() === "";
+}
+
+function headingIds(file: string): Set<string> {
+  const ids = new Set<string>();
+  let isCode = false;
+  for (const line of readFileSync(file, "utf8").split("\n")) {
+    if (line.startsWith("```")) isCode = !isCode;
+    const heading = isCode ? null : HEADING.exec(line);
+    if (heading == null) continue;
+    const text = (heading[1] ?? "")
+      .replaceAll(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replaceAll("`", "");
+    const id = heading_slug(text);
+    let unique = id;
+    for (let count = 1; ids.has(unique); count++) unique = `${id}-${count}`;
+    ids.add(unique);
+  }
+  return ids;
 }
 
 function index(): void {
@@ -128,14 +148,21 @@ export function slugLinks(isStrict: boolean): Bundle {
             const match =
               typeof href === "string" ? SLUG_LINK.exec(href) : null;
             if (match == null || ctx.filename == null) return;
-            const file = pages.get(match[1] ?? "");
-            if (file == null) {
-              const message = `${String(href)} links to no docs page`;
+            const [, name = "", hash] = match;
+            const file = pages.get(name);
+            const problem =
+              file == null
+                ? "links to no docs page"
+                : hash == null || headingIds(file).has(hash)
+                  ? null
+                  : `links to no heading of ${name}`;
+            if (problem != null) {
+              const message = `${String(href)} ${problem}`;
               if (isStrict) throw new Error(`${ctx.filename}: ${message}`);
               ctx.warn("unknown_page", message, node);
               return;
             }
-            node.attrs.href = `${path.relative(path.dirname(ctx.filename), file)}${match[2] ?? ""}`;
+            node.attrs.href = `/docs/${name}${hash == null ? "" : `#${hash}`}`;
           };
         },
       },

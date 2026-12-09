@@ -4,6 +4,7 @@
     "rewriteRelativeImportExtensions": true,
     "sourceMap": true,
     "strict": true,
+    "types": ["$app/types", "mdsvex/globals"],
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true
   },

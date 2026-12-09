@@ -5,6 +5,7 @@
 @import "@fontsource/fira-sans/400.css";
 @import "@fontsource/fira-sans/500.css";
 @import "@fontsource/fira-mono/400.css";
+@import "@twinkleplop/twoslash/style.css";
 
 /* Tailwind gates hover: behind (hover: hover), which iPadOS always reports as none. The data-pointer attribute is set from live pointerType in app.html. */
 @custom-variant hover (&:not(:where(html[data-pointer="coarse"] *)):hover);
@@ -183,14 +184,27 @@
     }
 
     & .code-block {
-      overflow: hidden;
       border-radius: 0.6rem;
       background-color: var(--color-bg-0);
       box-shadow: inset 0 0 0 1px var(--color-bg-3);
     }
 
+    & .example {
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      border-radius: 0.6rem 0.6rem 0 0;
+      background-color: #fff;
+      color: #000;
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+
+      & :where(*) {
+        all: revert;
+      }
+    }
+
     & .code-file {
-      display: block;
       padding: 0.6rem 1rem;
       border-block-end: 1px solid var(--color-bg-3);
       font-family: var(--font-mono);
@@ -208,27 +222,38 @@
       tab-size: 2;
     }
 
+    & pre.twoslash {
+      overflow: visible;
+      white-space: pre-wrap;
+    }
+
     & .callout {
       padding: 0.9rem 1.2rem;
       border-inline-start: 3px solid var(--color-orange);
       border-radius: 0 0.5rem 0.5rem 0;
       background-color: var(--color-bg-2);
       font-size: 1.0625rem;
-
-      & > * + * {
-        margin-block-start: 0.8em;
-      }
     }
 
-    & .callout-legacy {
-      border-inline-start-color: var(--color-fg-4);
-    }
-
-    & details.callout > summary {
-      cursor: pointer;
+    & .callout-title {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-block-end: 0.5rem;
       font-family: var(--font-sans);
-      font-size: 1rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
       color: var(--color-fg-1);
+    }
+
+    & .callout-icon {
+      inline-size: 1em;
+      block-size: 1em;
+      color: var(--color-orange);
+    }
+
+    & .callout-body > * + * {
+      margin-block-start: 0.8em;
     }
 
     & blockquote {
@@ -263,5 +288,145 @@
     & td:first-child {
       white-space: nowrap;
     }
+  }
+}
+
+@layer components {
+  .twinkleplop {
+    &
+      :is(
+        .keyword,
+        .operator,
+        .expression,
+        .svelte_block,
+        .directive,
+        .tag,
+        .unit,
+        .attr_sigil,
+        .format,
+        .changed,
+        .changed_marker
+      ) {
+      color: #ff8a5c;
+    }
+
+    &
+      :is(
+        .string,
+        .template,
+        .regex,
+        .url,
+        .url_link,
+        .autolink,
+        .link_text,
+        .inserted,
+        .inserted_marker,
+        .string_escape,
+        .escape
+      ) {
+      color: #b9d98c;
+    }
+
+    &
+      :is(
+        .number,
+        .boolean,
+        .constant,
+        .null,
+        .builtin,
+        .bit,
+        .datetime,
+        .css_variable,
+        .variant
+      ) {
+      color: #f2b866;
+    }
+
+    & :is(.function, .decorator) {
+      color: #8fc3ff;
+    }
+
+    & :is(.type, .class_name, .namespace, .lifetime) {
+      color: #e3a9f5;
+    }
+
+    &
+      :is(
+        .property,
+        .attr_name,
+        .attribute,
+        .svelte_directive,
+        .selector_class,
+        .selector_id,
+        .selector_pseudo,
+        .heading,
+        .code,
+        .entity
+      ) {
+      color: #9fd3e8;
+    }
+
+    & :is(.tag_name, .selector, .array_table_header) {
+      color: #ff9f80;
+    }
+
+    &
+      :is(
+        .comment,
+        .doctype,
+        .code_fence,
+        .hash,
+        .label,
+        .hr,
+        .front_matter_marker,
+        .blockquote_marker,
+        .block_scalar_header,
+        .doc_marker
+      ) {
+      color: var(--color-fg-4);
+    }
+
+    & .comment {
+      font-style: italic;
+    }
+
+    & :is(.punctuation, .prompt_prefix, .list_marker) {
+      color: var(--color-fg-3);
+    }
+
+    & :is(.deleted, .deleted_marker) {
+      color: #ff8f86;
+    }
+
+    & .highlight {
+      background-color: color-mix(
+        in srgb,
+        var(--color-orange) 12%,
+        transparent
+      );
+    }
+
+    & .diff-add {
+      background-color: color-mix(in srgb, #b9d98c 12%, transparent);
+    }
+
+    & .diff-del {
+      background-color: color-mix(in srgb, #ff8f86 12%, transparent);
+    }
+  }
+
+  .twoslash {
+    --twp-twoslash-surface: var(--color-bg-3);
+    --twp-twoslash-line: var(--color-nav);
+  }
+
+  .twoslash-popover {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .twoslash-popover-docs,
+  .twoslash-popover-tags {
+    display: none !important;
   }
 }

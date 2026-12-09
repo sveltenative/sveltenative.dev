@@ -2,12 +2,12 @@
   import type { Snippet } from "svelte";
   import { afterNavigate } from "$app/navigation";
   import { page } from "$app/state";
+  import { sections } from "#docs/pages";
   import DocsNav from "#lib/components/docs-nav.svelte";
   import DocsSearch from "#lib/components/docs-search.svelte";
   import SiteHeader from "#lib/components/site-header.svelte";
-  import type { LayoutData } from "./$types";
 
-  const { data, children }: { data: LayoutData; children: Snippet } = $props();
+  const { children }: { children: Snippet } = $props();
 
   let isContentsOpen = $state(false);
 
@@ -31,7 +31,7 @@
     aria-label="Documentation sections"
     class="sticky inset-bs-0 shrink-0 overflow-y-auto ps-12 pe-6 pbs-10 pbe-16 block-dvh inline-72 max-lg:hidden"
   >
-    <DocsNav sections={data.sections} current={page.params.slug} />
+    <DocsNav {sections} current={page.params.slug} />
   </nav>
   <div class="flex-1 min-inline-0">
     <details
@@ -51,7 +51,7 @@
         Contents
       </summary>
       <nav aria-label="Documentation sections" class="pbs-2 pbe-6">
-        <DocsNav sections={data.sections} current={page.params.slug} />
+        <DocsNav {sections} current={page.params.slug} />
       </nav>
     </details>
     {@render children()}

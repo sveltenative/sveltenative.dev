@@ -21,7 +21,7 @@
   },
   "imports": {
     "#lib/*": "./src/lib/*",
-    "#server/*": "./src/lib/server/*.ts"
+    "#docs/*": "./src/lib/docs/*.ts"
   },
   "dependencies": {
     "@fontsource/dm-serif-display": "5.3.0",
@@ -32,10 +32,16 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "10.0.0",
+    "@mdsvex/plugin-anchors": "0.1.1",
+    "@mdsvex/plugin-callouts": "0.1.1",
+    "@mdsvex/plugin-link-check": "0.1.1",
+    "@mdsvex/plugin-toc": "0.2.0",
     "@sveltejs/adapter-static": "3.0.11",
     "@sveltejs/kit": "3.4.1",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "@tailwindcss/vite": "4.3.5",
+    "@twinkleplop/twoslash": "0.3.4",
+    "@twinkleplop/twoslash-svelte": "0.3.4",
     "@types/node": "26.6.11",
     "@types/three": "0.187.0",
     "cf": "1.0.0-rc.6",
@@ -47,10 +53,9 @@
     "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-svelte": "3.24.1",
     "knip": "6.49.0",
-    "marked": "18.4.0",
+    "mdsvex": "1.2.0",
     "oxfmt": "0.80.0",
     "pagefind": "1.6.0",
-    "shiki": "4.6.1",
     "svelte": "5.59.2",
     "svelte-check": "4.7.8",
     "svelte-eslint-parser": "1.13.0",

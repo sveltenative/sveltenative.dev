@@ -1,18 +1,43 @@
+import { anchors } from "@mdsvex/plugin-anchors";
+import { callouts } from "@mdsvex/plugin-callouts";
+import { link_check } from "@mdsvex/plugin-link-check";
+import { toc } from "@mdsvex/plugin-toc";
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "vite";
+import { mdsvex } from "mdsvex";
+import { defineConfig, loadEnv } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
+import { docs, rewrite, slugLinks } from "./docs.ts";
 
-export default defineConfig({
-  plugins: [
-    tailwindcss(),
-    sveltekit({
-      preprocess: [vitePreprocess()],
-      adapter: adapter({ fallback: "404.html" }),
-      inspector: { toggleKeyCombo: "control-o" },
-    }),
-    devtoolsJson(),
-  ],
+export default defineConfig(({ command, mode }) => {
+  const isStrict = command === "build";
+  const { DOCS_SOURCE } = loadEnv(mode, import.meta.dirname, "DOCS_");
+  return {
+    plugins: [
+      docs(DOCS_SOURCE),
+      tailwindcss(),
+      mdsvex({
+        extensions: [".md"],
+        heading_ids: true,
+        templates: { default: "#lib/docs/docs-page.svelte" },
+        highlight: { twoslash: { svelte: true } },
+        plugins: [
+          slugLinks(isStrict),
+          link_check({ strict: isStrict }),
+          callouts({ css: false }),
+          anchors(),
+          toc(),
+        ],
+        rewrite,
+      }),
+      sveltekit({
+        preprocess: [vitePreprocess()],
+        adapter: adapter({ fallback: "404.html" }),
+        inspector: { toggleKeyCombo: "control-o" },
+      }),
+      devtoolsJson(),
+    ],
+  };
 });

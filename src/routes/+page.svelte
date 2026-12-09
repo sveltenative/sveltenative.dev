@@ -1,8 +1,8 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import Factory from "#lib/components/factory.svelte";
   import Newsletter from "#lib/components/newsletter.svelte";
   import Showcase from "#lib/components/showcase.svelte";
-  import SiteHeader from "#lib/components/site-header.svelte";
 
   const TITLE = "Svelte Native • Native development for the rest of us";
   const DESCRIPTION =
@@ -54,15 +54,7 @@
   <meta name="twitter:image:alt" content={IMAGE_ALT} />
 </svelte:head>
 
-<a
-  href="#main"
-  class="fixed inset-s-2 inset-bs-2 z-10 translate-y-[-200%] rounded-md bg-fg-1 px-3.5 py-2 font-sans text-[15px] font-medium text-bg-1 no-underline focus-visible:translate-y-0"
-  >Skip to main content</a
->
-
-<SiteHeader />
-
-<main id="main" class="isolate">
+<main id="main" class="isolate" data-landing>
   <section
     class="relative mbe-4 lg:mbe-12 lg:block-[clamp(560px,calc(18rem+30vw),820px)] max-lg:pbs-14"
   >
@@ -83,16 +75,25 @@
       >
         Native development for the rest of us
       </h1>
-      <a
-        href="https://github.com/sveltenative/sveltenative"
-        class="group inline-flex items-center gap-2 font-sans text-xl text-orange uppercase no-underline hover:underline hover:underline-offset-4"
-        >Follow on GitHub<svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          class="fill-none stroke-current stroke-2 transition-[translate] duration-200 [stroke-linecap:round] [stroke-linejoin:round] block-5 inline-5 group-hover:translate-x-0.75 motion-reduce:transition-none"
-          ><path d="M5 12h14M13 6l6 6-6 6" /></svg
-        ></a
+      <div
+        class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 lg:justify-start"
       >
+        <a
+          href={resolve("/docs")}
+          class="group inline-flex items-center gap-2 font-sans text-xl text-orange uppercase no-underline hover:underline hover:underline-offset-4"
+          >Read the docs<svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="fill-none stroke-current stroke-2 transition-[translate] duration-200 [stroke-linecap:round] [stroke-linejoin:round] block-5 inline-5 group-hover:translate-x-0.75 motion-reduce:transition-none"
+            ><path d="M5 12h14M13 6l6 6-6 6" /></svg
+          ></a
+        >
+        <a
+          href="https://github.com/sveltenative/sveltenative"
+          class="font-sans text-xl text-fg-1 uppercase no-underline hover:underline hover:underline-offset-4"
+          >Follow on GitHub</a
+        >
+      </div>
       <p
         class="mbs-3.5 font-sans text-[15px] leading-normal text-pretty text-fg-3 max-inline-[20em] lg:max-inline-[30em]"
       >

@@ -1,6 +1,11 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { resolve } from "$app/paths";
+  import { page } from "$app/state";
   import lockup from "#lib/assets/lockup.svg";
+
+  const { children }: { children?: Snippet } = $props();
+  const isDocs = $derived(page.url.pathname.startsWith("/docs"));
 </script>
 
 <header
@@ -15,7 +20,14 @@
       class="block-8 inline-auto max-md:block-7"
     />
   </a>
-  <nav class="flex gap-1">
+  <nav class="flex items-center gap-1">
+    {@render children?.()}
+    <a
+      href={resolve("/docs")}
+      aria-current={isDocs ? "page" : undefined}
+      class="grid place-items-center rounded-md px-3 font-sans text-[15px] tracking-[0.02em] text-fg-3 uppercase no-underline transition-colors block-11 hover:text-fg-1 aria-[current=page]:text-fg-1"
+      >Docs</a
+    >
     <a
       href="https://bsky.app/profile/sveltenative.dev"
       aria-label="Svelte Native on Bluesky"

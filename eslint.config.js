@@ -116,7 +116,7 @@ export default antfu({
         "error",
         {
           tsconfig: { rootDir: import.meta.dirname, filename: "tsconfig.json" },
-          internalPattern: ["^#lib(/.+)?$"],
+          internalPattern: ["^#(lib|server)(/.+)?$"],
           newlinesBetween: 0,
           order: "asc",
           type: "natural",
@@ -139,6 +139,11 @@ export default antfu({
     name: "local/sveltekit-route-exports",
     files: ["src/routes/**/+*.ts"],
     rules: { "unicorn/consistent-boolean-name": "off" },
+  })
+  .append({
+    name: "local/marked-renderer",
+    files: ["src/lib/server/docs.ts"],
+    rules: { "unicorn/no-this-outside-of-class": "off" },
   })
   .append({
     name: "local/plain-text-parser",

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Component, Snippet } from "svelte";
   import { onMount } from "svelte";
+  import { pagePath, screenshots } from "./screenshots.ts";
 
   const {
     children,
@@ -20,6 +21,8 @@
     title ?? src?.replace(/#.*$/, "").slice(src.lastIndexOf("/") + 1),
   );
   const Example = $derived(module?.default);
+  const page = pagePath();
+  const natives = $derived(src == null ? [] : screenshots(page(), src));
 
   let isMounted = $state(false);
   let isCopied = $state(false);
@@ -38,7 +41,33 @@
 </script>
 
 <div class="code-block">
-  {#if Example != null}
+  {#if Example != null && natives.length > 0}
+    <div
+      role="region"
+      aria-label="Running example"
+      data-pagefind-ignore
+      class="examples"
+    >
+      <figure>
+        <div class="example">
+          <Example />
+        </div>
+        <figcaption>Web</figcaption>
+      </figure>
+      {#each natives as native (native.name)}
+        <figure>
+          <div class="example-shot">
+            <img
+              src={native.url}
+              srcset="{native.url} 2x"
+              alt="The example on {native.name}"
+            />
+          </div>
+          <figcaption>{native.name}</figcaption>
+        </figure>
+      {/each}
+    </div>
+  {:else if Example != null}
     <div
       role="region"
       aria-label="Running example"

@@ -7,6 +7,7 @@
   import type { PluginData } from "mdsvex";
   import type { Snippet } from "svelte";
   import { resolve } from "$app/paths";
+  import { setPagePath } from "./screenshots.ts";
 
   const {
     title,
@@ -27,6 +28,8 @@
   } = $props();
 
   const headings = $derived(plugin_data?.toc?.headings ?? []);
+
+  setPagePath(() => path);
 </script>
 
 <div class="flex">

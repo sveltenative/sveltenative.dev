@@ -36,7 +36,7 @@
 <div class="flex">
   <main
     id="main"
-    class="flex-1 px-12 pbs-10 pbe-24 min-inline-0 max-md:px-4 max-md:pbs-6"
+    class="flex-1 px-12 pbs-10 pbe-24 min-inline-0 max-md:px-4 max-md:pbs-10"
   >
     <article data-pagefind-body class="mx-auto max-inline-180">
       <p

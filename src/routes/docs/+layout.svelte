@@ -1,17 +1,10 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { afterNavigate } from "$app/navigation";
   import { page } from "$app/state";
   import { sections } from "#docs/pages";
   import DocsNav from "#lib/components/docs-nav.svelte";
 
   const { children }: { children: Snippet } = $props();
-
-  let isContentsOpen = $state(false);
-
-  afterNavigate(() => {
-    isContentsOpen = false;
-  });
 </script>
 
 <div class="mx-auto flex max-inline-360">
@@ -22,26 +15,6 @@
     <DocsNav {sections} current={page.params.slug} />
   </nav>
   <div class="flex-1 min-inline-0">
-    <details
-      bind:open={isContentsOpen}
-      class="group border-be border-bg-3 px-4 lg:hidden"
-    >
-      <summary
-        class="flex cursor-pointer items-center gap-2 py-3 font-sans text-[15px] text-fg-2 marker:content-none"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          class="fill-none stroke-current stroke-2 transition-[rotate] [stroke-linecap:round] block-4 inline-4 group-open:rotate-90 motion-reduce:transition-none"
-        >
-          <path d="m9 6 6 6-6 6" />
-        </svg>
-        Contents
-      </summary>
-      <nav aria-label="Documentation sections" class="pbs-2 pbe-6">
-        <DocsNav {sections} current={page.params.slug} />
-      </nav>
-    </details>
     {@render children()}
   </div>
 </div>

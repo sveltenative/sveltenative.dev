@@ -1,5 +1,6 @@
 <script module lang="ts">
   export { default as pre } from "./code-block.svelte";
+  export * as directives from "./directives.ts";
 </script>
 
 <script lang="ts">

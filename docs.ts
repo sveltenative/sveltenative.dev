@@ -1,4 +1,4 @@
-import type { Bundle, Rewrite } from "mdsvex";
+import type { Bundle, NodeView, Rewrite } from "mdsvex";
 import type { Plugin } from "vite";
 import { execFileSync } from "node:child_process";
 import {
@@ -20,6 +20,10 @@ const SLUG_LINK = /^([a-z0-9-]+)(#.*)?$/;
 const FILE_LINK = /^(?![a-z][a-z0-9+.-]*:|[/#])([^?#]+\.md)(#.*)?$/i;
 const FILE_COMMENT =
   /^(```[^\n]*)\n(?:\/\/\/ file: (.+)|<!--- file: (.+?) --->)\n/gm;
+
+const ALERT = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|LEGACY|DETAILS)\][ \t]*/;
+const CALLOUTS = new Set(["note", "tip", "important", "warning", "caution"]);
+const BREAKS = new Set(["soft_break", "hard_break"]);
 
 const content = path.join(import.meta.dirname, "src", "docs");
 const pages = new Map<string, string>();
@@ -143,4 +147,56 @@ export const rewrite: Rewrite = (url) => {
   const match = FILE_LINK.exec(url);
   if (match == null) return;
   return `/docs/${slug(match[1] ?? "")}${match[2] ?? ""}`;
+};
+
+function firstLine(paragraph: NodeView): Array<NodeView> {
+  const nodes: Array<NodeView> = [];
+  for (let child = paragraph.first_child; child != null; child = child.next) {
+    nodes.push(child);
+    if (BREAKS.has(child.type)) break;
+  }
+  return nodes;
+}
+
+export const alerts: Bundle = {
+  name: "alerts",
+  parse: {
+    sequential: true,
+    block_quote: {
+      parse(node) {
+        const paragraph = node.first_child;
+        if (paragraph?.type !== "paragraph") return;
+        const line = firstLine(paragraph);
+        const text = line.map((child) => child.text_content).join("");
+        const match = ALERT.exec(text);
+        if (match == null) return;
+        const kind = (match[1] ?? "").toLowerCase();
+        const rest = text.slice(match[0].length).trim();
+        node.type = "directive_container";
+        if (CALLOUTS.has(kind)) {
+          node.attrs.name = kind;
+          node.attrs.args = {
+            kind,
+            title: `${kind.charAt(0).toUpperCase()}${kind.slice(1)}`,
+          };
+        } else {
+          node.attrs.name = "details";
+          node.attrs.args = {
+            summary: kind === "legacy" ? "Legacy mode" : rest,
+          };
+        }
+        if (rest !== "" && CALLOUTS.has(kind)) return;
+        for (const child of line) child.remove();
+        if (paragraph.first_child == null) paragraph.remove();
+      },
+    },
+    text(run) {
+      const paragraph = run.parent;
+      const alert = paragraph.parent;
+      if (paragraph.prev != null || alert?.type !== "directive_container")
+        return;
+      const match = ALERT.exec(run.text);
+      if (match != null) run.replace(0, match[0].length, "text", "");
+    },
+  },
 };

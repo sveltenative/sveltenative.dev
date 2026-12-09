@@ -9,7 +9,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { mdsvex } from "mdsvex";
 import { defineConfig, loadEnv } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
-import { docs, rewrite, slugLinks } from "./docs.ts";
+import { alerts, docs, rewrite, slugLinks } from "./docs.ts";
 
 export default defineConfig(({ command, mode }) => {
   const isStrict = command === "build";
@@ -27,6 +27,7 @@ export default defineConfig(({ command, mode }) => {
           slugLinks(isStrict),
           link_check({ strict: isStrict }),
           callouts({ css: false }),
+          alerts,
           anchors(),
           toc(),
         ],

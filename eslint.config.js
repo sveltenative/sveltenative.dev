@@ -54,6 +54,7 @@ const tsTypeAwareOverrides = {
 };
 
 export default antfu({
+  ignores: ["src/docs/**"],
   stylistic: false,
   markdown: false,
   antislop: true,
@@ -116,7 +117,7 @@ export default antfu({
         "error",
         {
           tsconfig: { rootDir: import.meta.dirname, filename: "tsconfig.json" },
-          internalPattern: ["^#lib(/.+)?$"],
+          internalPattern: ["^#(lib|docs)(/.+)?$"],
           newlinesBetween: 0,
           order: "asc",
           type: "natural",

@@ -1,20 +1,23 @@
-import docs from "virtual:docs-source";
+import { sections } from "#docs/pages";
 
-export const prerender = docs.navigation.length > 0;
+export const prerender = true;
 
-const SUMMARY =
-  "Svelte Native is a native app platform built on the Svelte compiler.";
-
-export function GET() {
-  let text = `# Svelte Native\n\n> ${SUMMARY}\n\nThe full docs in one file are at https://sveltenative.dev/llms-full.txt.\n`;
-  for (const group of docs.navigation) {
-    text += `\n## ${group.title}\n\n`;
-    for (const item of group.pages) {
-      const description = docs.descriptions[item.path];
-      text += `- [${item.label}](https://sveltenative.dev/${item.path})${description == null || description === "" ? "" : `: ${description}`}\n`;
-    }
+export function GET(): Response {
+  const lines = [
+    "# Svelte Native",
+    "",
+    "> Svelte Native compiles Svelte components (HTML elements, CSS, and TypeScript) into native iOS and Android apps and into a web app, from one codebase.",
+    "",
+    "- [Every page in one file](https://sveltenative.dev/llms-full.txt)",
+  ];
+  for (const section of sections) {
+    lines.push("", `## ${section.title}`, "");
+    for (const page of section.pages)
+      lines.push(
+        `- [${page.title}](https://sveltenative.dev/docs/${page.slug})`,
+      );
   }
-  return new Response(text, {
+  return new Response(`${lines.join("\n")}\n`, {
     headers: { "content-type": "text/plain; charset=utf-8" },
   });
 }

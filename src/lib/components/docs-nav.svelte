@@ -1,43 +1,38 @@
 <script lang="ts">
-  import { page } from "$app/state";
-  import type { NavGroup } from "#lib/docs.js";
-  import { docsHref } from "#lib/paths.js";
+  import { resolve } from "$app/paths";
 
   const {
-    navigation,
-    onnavigate,
-  }: { navigation: Array<NavGroup>; onnavigate?: () => void } = $props();
+    sections,
+    current,
+  }: {
+    sections: Array<{
+      title: string;
+      pages: Array<{ slug: string; title: string }>;
+    }>;
+    current: string | undefined;
+  } = $props();
 </script>
 
-<nav aria-label="Docs">
-  <ul class="flex flex-col gap-8">
-    {#each navigation as group, index (index)}
-      <li>
-        <h2 class="mbe-1.5 font-display text-xl/tight text-fg-1">
-          {group.title}
-        </h2>
-        <ul>
-          {#each group.pages as item (item.path)}
-            {const href = $derived(docsHref(item.path))}
-            {const isCurrent = $derived(page.url.pathname === href)}
-            <li>
-              <a
-                {href}
-                aria-current={isCurrent ? "page" : undefined}
-                class={[
-                  "block py-0.75 font-body text-(length:--prose-size-small) leading-snug text-pretty no-underline transition-colors hover:text-fg-1 hover:underline hover:underline-offset-3",
-                  {
-                    "text-accent underline decoration-1 underline-offset-3":
-                      isCurrent,
-                    "text-fg-2": !isCurrent,
-                  },
-                ]}
-                onclick={onnavigate}>{item.label}</a
-              >
-            </li>
-          {/each}
-        </ul>
-      </li>
-    {/each}
-  </ul>
-</nav>
+<ul class="flex flex-col gap-7">
+  {#each sections as section (section.title)}
+    <li>
+      <h2
+        class="mbe-2 font-sans text-[13px] font-medium tracking-[0.06em] text-fg-4 uppercase"
+      >
+        {section.title}
+      </h2>
+      <ul class="flex flex-col border-s border-bg-3">
+        {#each section.pages as entry (entry.slug)}
+          <li>
+            <a
+              href={resolve("/docs/[slug]", { slug: entry.slug })}
+              aria-current={entry.slug === current ? "page" : undefined}
+              class="-ms-px block border-s border-transparent py-1 ps-4 font-sans text-[15px] text-fg-3 no-underline transition-colors hover:text-fg-1 aria-[current=page]:border-accent aria-[current=page]:text-fg-1"
+              >{entry.title}</a
+            >
+          </li>
+        {/each}
+      </ul>
+    </li>
+  {/each}
+</ul>

@@ -3,57 +3,18 @@ name: Deploy
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
-
-env:
-  DOCS_REF: main
 
 concurrency:
   group: deploy
   cancel-in-progress: false
 
 jobs:
-  changes:
-    name: Look for docs changes
-    runs-on: ubuntu-latest
-    outputs:
-      deploy: ${{ steps.compare.outputs.deploy }}
-    steps:
-      - name: Compare the live docs with the library's documentation tree
-        id: compare
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-        run: |
-          if [ "$EVENT" != "schedule" ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if ! latest=$(gh api "repos/sveltenative/sveltenative/contents/documentation?ref=$DOCS_REF" --jq '.[] | select(.name == "docs" and .type == "dir") | .sha' 2> gh.log); then
-            if ! grep -q "HTTP 404" gh.log; then
-              cat gh.log
-              exit 1
-            fi
-            latest=""
-          fi
-          latest=${latest:-none}
-          live=$(curl -fsS https://sveltenative.dev/version.json | jq -r '.docs // "none"' || echo "unknown")
-          echo "Live docs: $live. Docs on $DOCS_REF: $latest."
-          if [ "$latest" != "$live" ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
-          fi
-
   deploy:
     name: Deploy to Cloudflare
-    needs: changes
-    if: needs.changes.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     env:
       CF_SEND_TELEMETRY: "false"

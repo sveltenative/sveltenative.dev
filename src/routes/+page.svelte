@@ -1,11 +1,8 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import Factory from "#lib/components/factory.svelte";
   import Newsletter from "#lib/components/newsletter.svelte";
   import Showcase from "#lib/components/showcase.svelte";
-  import { docsHref } from "#lib/paths.js";
-  import type { PageData } from "./$types";
-
-  const { data }: { data: PageData } = $props();
 
   const TITLE = "Svelte Native • Native development for the rest of us";
   const DESCRIPTION =
@@ -78,38 +75,25 @@
       >
         Native development for the rest of us
       </h1>
-      {#if data.navigation.length > 0}
-        <div
-          class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 lg:justify-start"
-        >
-          <a
-            href={docsHref("docs")}
-            class="group inline-flex items-center gap-2 font-sans text-xl text-orange uppercase no-underline hover:underline hover:underline-offset-4"
-            >Read the docs<svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              class="fill-none stroke-current stroke-2 transition-[translate] duration-200 [stroke-linecap:round] [stroke-linejoin:round] block-5 inline-5 group-hover:translate-x-0.75 motion-reduce:transition-none"
-              ><path d="M5 12h14M13 6l6 6-6 6" /></svg
-            ></a
-          >
-          <a
-            href="https://github.com/sveltenative/sveltenative"
-            class="font-sans text-xl text-fg-1 uppercase no-underline hover:underline hover:underline-offset-4"
-            >Follow on GitHub</a
-          >
-        </div>
-      {:else}
+      <div
+        class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 lg:justify-start"
+      >
         <a
-          href="https://github.com/sveltenative/sveltenative"
+          href={resolve("/docs")}
           class="group inline-flex items-center gap-2 font-sans text-xl text-orange uppercase no-underline hover:underline hover:underline-offset-4"
-          >Follow on GitHub<svg
+          >Read the docs<svg
             viewBox="0 0 24 24"
             aria-hidden="true"
             class="fill-none stroke-current stroke-2 transition-[translate] duration-200 [stroke-linecap:round] [stroke-linejoin:round] block-5 inline-5 group-hover:translate-x-0.75 motion-reduce:transition-none"
             ><path d="M5 12h14M13 6l6 6-6 6" /></svg
           ></a
         >
-      {/if}
+        <a
+          href="https://github.com/sveltenative/sveltenative"
+          class="font-sans text-xl text-fg-1 uppercase no-underline hover:underline hover:underline-offset-4"
+          >Follow on GitHub</a
+        >
+      </div>
       <p
         class="mbs-3.5 font-sans text-[15px] leading-normal text-pretty text-fg-3 max-inline-[20em] lg:max-inline-[30em]"
       >

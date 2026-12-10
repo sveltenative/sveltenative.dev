@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite dev",
     "prepare": "svelte-kit sync || echo ''",
-    "build": "vite build",
+    "build": "vite build && pagefind --site build && pagefind --site build --output-path .svelte-kit/output/client/pagefind",
     "preview": "vite preview",
     "sync": "svelte-kit sync",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -21,29 +21,29 @@
     "deploy": "pnpm run build && cf deploy ./build"
   },
   "imports": {
-    "#lib/*": "./src/lib/*"
+    "#lib/*": "./src/lib/*",
+    "#docs/*": "./src/lib/docs/*.ts"
   },
   "dependencies": {
     "@fontsource/dm-serif-display": "5.3.0",
     "@fontsource/eb-garamond": "5.3.0",
     "@fontsource/fira-mono": "5.3.0",
     "@fontsource/fira-sans": "5.3.0",
-    "minisearch": "7.2.0",
     "three": "0.187.0"
   },
   "devDependencies": {
     "@antfu/eslint-config": "10.0.0",
-    "@mdsvex/migrate": "0.2.1",
     "@mdsvex/plugin-anchors": "0.1.1",
     "@mdsvex/plugin-callouts": "0.1.1",
-    "@mdsvex/plugin-diagram": "0.1.1",
+    "@mdsvex/plugin-link-check": "0.1.1",
     "@mdsvex/plugin-toc": "0.2.0",
     "@sveltejs/adapter-static": "3.0.11",
     "@sveltejs/kit": "3.4.1",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "@tailwindcss/vite": "4.3.5",
     "@twinkleplop/core": "0.4.1",
-    "@twinkleplop/theme-github": "0.2.7",
+    "@twinkleplop/twoslash": "0.3.4",
+    "@twinkleplop/twoslash-svelte": "0.3.4",
     "@types/node": "26.6.11",
     "@types/three": "0.187.0",
     "cf": "1.0.0-rc.6",
@@ -57,7 +57,7 @@
     "knip": "6.49.0",
     "mdsvex": "1.2.0",
     "oxfmt": "0.80.0",
-    "pele": "1.13.0",
+    "pagefind": "1.6.0",
     "svelte": "5.59.2",
     "svelte-check": "4.7.8",
     "svelte-eslint-parser": "1.13.0",

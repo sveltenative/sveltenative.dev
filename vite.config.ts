@@ -1,73 +1,47 @@
 import { anchors } from "@mdsvex/plugin-anchors";
 import { callouts } from "@mdsvex/plugin-callouts";
-import { diagram } from "@mdsvex/plugin-diagram";
+import { link_check } from "@mdsvex/plugin-link-check";
 import { toc } from "@mdsvex/plugin-toc";
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
 import { mdsvex } from "mdsvex";
-import path from "node:path";
 import { defineConfig, loadEnv } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
-import { DIAGRAM_FONT, DocsContent } from "#lib/build/content.js";
-import { nestedHeadingIds } from "#lib/build/headings.js";
-import { prepareSource } from "#lib/build/source.js";
-import { docsSource } from "#lib/build/vite-plugin.js";
-import * as swift from "#lib/markdown/swift.js";
-import * as text from "#lib/markdown/text.js";
+import { alerts, docs, rewrite, slugLinks } from "./docs.ts";
+import * as swift from "./src/lib/docs/swift.ts";
+import * as text from "./src/lib/docs/text.ts";
 
-export default defineConfig(async ({ mode, command }) => {
-  const env = loadEnv(mode, import.meta.dirname, "DOCS_");
-  const source = prepareSource({
-    root: import.meta.dirname,
-    local: env.DOCS_SOURCE,
-    ref: env.DOCS_REF ?? "main",
-    isOfflineAllowed: command === "serve",
-  });
-  const content = new DocsContent(
-    source,
-    path.join(import.meta.dirname, "src/routes/docs/(content)"),
-    command === "build",
-  );
-  await content.write();
-
+export default defineConfig(({ command, mode }) => {
+  const isStrict = command === "build";
+  const { DOCS_SOURCE } = loadEnv(mode, import.meta.dirname, "DOCS_");
   return {
     plugins: [
-      docsSource(source, content),
+      docs(DOCS_SOURCE),
       tailwindcss(),
       mdsvex({
         extensions: [".md"],
         heading_ids: true,
-        templates: {
-          default: "#lib/markdown/doc-page.svelte",
-          overview: "#lib/markdown/docs-home.svelte",
-        },
-        components: "#lib/markdown/components.ts",
+        templates: { default: "#lib/docs/docs-page.svelte" },
         highlight: {
-          languages: { swift, text, metal: "cpp", xcconfig: "ini" },
+          languages: { swift, text, tree: "text", properties: "ini" },
+          twoslash: { svelte: true },
         },
         plugins: [
-          nestedHeadingIds(),
+          slugLinks(isStrict),
+          link_check({ strict: isStrict }),
           callouts({ css: false }),
-          anchors({ attrs: { class: "permalink" } }),
+          alerts,
+          anchors(),
           toc(),
-          diagram({
-            engine: "pele",
-            css: false,
-            strict: true,
-            pele: DIAGRAM_FONT,
-          }),
         ],
-        rewrite: content.rewrite,
-        text: { code_blocks: false },
+        rewrite,
       }),
       sveltekit({
         preprocess: [vitePreprocess()],
         adapter: adapter({ fallback: "404.html" }),
         inspector: { toggleKeyCombo: "control-o" },
-        paths: { relative: false },
-        prerender: { handleHttpError: "fail", handleMissingId: "fail" },
       }),
       devtoolsJson(),
     ],

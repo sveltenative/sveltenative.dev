@@ -14,6 +14,7 @@
     "pnpm-lock.yaml",
     "pnpm-workspace.yaml",
     ".svelte-kit",
-    "src/routes/docs/(content)"
+    ".docs-source",
+    "src/docs"
   ]
 }
